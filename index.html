@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>車城國小｜洋蔥寶寶打字王</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* ⚠️ 自建輕量 CSS（取代 Tailwind CDN）：新增 class 時要回到這裡補規則 */
+/* ============================================================
+   自建輕量 CSS（不使用 Tailwind CDN）
+   ⚠️ 維護提醒：本檔所有 class 都定義在這裡。
+      日後新增 class 必須回到此區塊補規則，否則樣式會「靜默失效」。
+   ============================================================ */
+:root{--ink:#2a2230; --ink-2:#5e5566; --ink-3:#8a8193; --river:#6B2C70; --river-2:#8E4A93; --fog:#FFFAF2; --fog-2:#F1E4EE; --red:#B65A9E; --red-2:#C96FB1; --red-bg:#FBEAF5; --gold:#c9962b; --gold-bg:#fbf3df; --green:#2f7d4f; --green-bg:#e3f4ea; --line:#e6dbe3; --card:#ffffff; --r:14px; --shadow:0 4px 18px rgba(80,30,90,.08);}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans TC',system-ui,sans-serif;color:var(--ink);background:var(--fog);line-height:1.7;font-size:16px;min-height:100vh;display:flex;flex-direction:column}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--river-2)}
+img{max-width:100%}
+
+/* ---------- 版面 ---------- */
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
+.main{flex:1;padding:20px 0 40px}
+.row{display:flex;align-items:center;gap:10px}
+.row-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.stack>*+*{margin-top:14px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.mt-1{margin-top:6px}.mt-2{margin-top:12px}.mt-3{margin-top:20px}
+.center{text-align:center}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.pre{white-space:pre-wrap;word-break:break-word}
+
+/* ---------- Header ---------- */
+.header{background:var(--river);color:#fff;position:sticky;top:0;z-index:30;overflow:hidden}
+.header-in{display:flex;align-items:center;gap:12px;min-height:62px}
+.brand{flex:1;min-width:0}
+.brand-sub{font-size:12px;opacity:.75;letter-spacing:.08em}
+.brand-title{font-family:'Noto Serif TC',serif;font-weight:900;font-size:20px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.version-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.version-badge:hover{background:rgba(255,255,255,.3)}
+.user-chip{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.icon-btn{width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;color:inherit}
+.icon-btn:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- 橫幅 ---------- */
+.env-banner{font-size:13px;padding:6px 0;text-align:center;background:var(--green-bg);color:var(--green)}
+.env-banner.dev{background:var(--gold-bg);color:#7a5a12}
+.err-banner{position:sticky;top:62px;z-index:29;background:var(--red);color:#fff;text-align:center;padding:10px 16px;font-size:14px}
+
+/* ---------- 卡片與元件 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card-tight{padding:14px 16px}
+.card-title{font-family:'Noto Serif TC',serif;font-weight:900;font-size:22px;line-height:1.35}
+.card-sub{color:var(--ink-2);font-size:15px}
+.section-title{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--fog-2);color:var(--ink-2);white-space:nowrap}
+.tag-red{background:var(--red-bg);color:var(--red)}
+.tag-gold{background:var(--gold-bg);color:#7a5a12}
+.tag-green{background:var(--green-bg);color:var(--green)}
+.tag-blue{background:#e4ecf8;color:var(--river-2)}
+.scene{background:linear-gradient(180deg,#dfe7f2,#f4f7fb);border:1px dashed #b9c6db;border-radius:12px;padding:14px 16px;color:var(--ink-2)}
+.prompt-box{background:#0f1b33;color:#e6ecf7;border-radius:12px;padding:14px 16px;font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;line-height:1.65}
+
+/* ---------- 按鈕 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15px;transition:transform .08s,background .15s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-2)}
+.btn-dark{background:var(--river);color:#fff}
+.btn-dark:hover{background:var(--river-2)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{background:var(--fog)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* ---------- 表單 ---------- */
+.label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.input,.textarea,.select{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;min-height:46px;outline:none;transition:border .15s}
+.textarea{min-height:120px;resize:vertical;line-height:1.7}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--river-2);box-shadow:0 0 0 3px rgba(35,75,132,.15)}
+.input.bad,.textarea.bad{border-color:var(--red)}
+.counter{font-size:12px;color:var(--ink-3);text-align:right;margin-top:4px}
+.counter.ok{color:var(--green)}
+.field-err{font-size:13px;color:var(--red);margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--red);flex-shrink:0}
+
+/* ---------- 關卡導覽（桌機） ---------- */
+.stepper{display:flex;gap:8px;margin-bottom:16px}
+.step-pill{flex:1;min-width:0;border-radius:12px;padding:10px 8px;background:#fff;border:1px solid var(--line);text-align:center;font-size:13px;line-height:1.35;color:var(--ink-2)}
+.step-pill .num{display:block;font-weight:900;font-size:15px;color:var(--ink)}
+.step-pill.done{background:var(--green-bg);border-color:#bfe2cd;color:var(--green)}
+.step-pill.done .num{color:var(--green)}
+.step-pill.active{background:var(--river);border-color:var(--river);color:#fff}
+.step-pill.active .num{color:#fff}
+.step-pill.locked{opacity:.5;cursor:not-allowed}
+.xp-bar{height:10px;background:var(--fog-2);border-radius:999px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:999px;transition:width .5s}
+
+/* ---------- Accordion ---------- */
+.acc{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.acc+.acc{margin-top:10px}
+.acc>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::before{content:'▸';color:var(--ink-3);transition:transform .2s;flex-shrink:0}
+.acc[open]>summary::before{transform:rotate(90deg)}
+.acc-body{padding:0 16px 16px}
+.acc.ok{border-color:#9fd3b3;background:#f6fcf8}
+.acc.ng{border-color:#f0b6b0;background:#fff8f7}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer;background:#fff}
+.opt input{width:18px;height:18px;accent-color:var(--river-2);flex-shrink:0}
+.opt:hover{background:var(--fog)}
+.feedback{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:10px}
+.feedback.ok{background:var(--green-bg);color:var(--green)}
+.feedback.ng{background:var(--red-bg);color:var(--red)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;background:#e4ecf8;color:var(--river-2);font-size:14px;font-weight:500;text-align:left;line-height:1.4;border:1px solid #c5d5ee}
+.chip:hover{background:#d3e0f3}
+.chip:active{transform:scale(.97)}
+.example-box{background:var(--gold-bg);border:1px solid #efd9a2;border-radius:12px;padding:14px 16px}
+
+/* ---------- 學習單 / 語音 ---------- */
+.ws-sec{margin-top:22px}
+.ws-sec-title{font-family:'Noto Serif TC',serif;font-weight:900;font-size:18px;color:var(--river);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;border-left:5px solid var(--red);padding-left:10px}
+.ws-item{margin-top:10px}
+.ws-mark{flex-shrink:0}
+.voice-wrap{position:relative}
+.voice-wrap .input{padding-right:54px}
+.voice-wrap .textarea{padding-right:54px}
+.mic-btn{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:50%;background:#e4ecf8;font-size:18px;display:flex;align-items:center;justify-content:center}
+.mic-btn:hover{background:#d3e0f3}
+.mic-btn.on{background:var(--red);animation:micpulse 1s infinite}
+@keyframes micpulse{0%{box-shadow:0 0 0 0 rgba(184,50,42,.5)}100%{box-shadow:0 0 0 12px rgba(184,50,42,0)}}
+
+/* ---------- Video ---------- */
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---------- Skeleton ---------- */
+.skel{background:linear-gradient(90deg,#e6ebf3 25%,#f3f6fa 50%,#e6ebf3 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:8px;height:14px}
+.skel+.skel{margin-top:10px}
+.skel-lg{height:40px}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* ---------- Toast ---------- */
+.toast-box{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;flex-direction:column;gap:8px;max-width:calc(100% - 32px)}
+.toast{background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:14px;animation:toastin .25s ease-out}
+.toast.success{background:var(--green)}
+.toast.error{background:var(--red)}
+.toast.xp{background:var(--gold)}
+@keyframes toastin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- Modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(15,27,51,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal-wide{max-width:760px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.modal-title{font-family:'Noto Serif TC',serif;font-weight:900;font-size:20px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.close-x{width:40px;height:40px;border-radius:10px;font-size:20px;color:var(--ink-3)}
+.close-x:hover{background:var(--fog)}
+.badge-big{font-size:72px;line-height:1;animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+
+/* ---------- Bottom Sheet ---------- */
+.sheet-overlay{position:fixed;inset:0;background:rgba(15,27,51,.45);z-index:55}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:56;background:#fff;border-radius:20px 20px 0 0;max-height:90vh;overflow:auto;padding:10px 18px 22px;box-shadow:0 -10px 30px rgba(0,0,0,.2);transform:translateY(100%);transition:transform .3s ease,visibility .3s;max-width:760px;margin:0 auto;visibility:hidden}
+.sheet.open{transform:translateY(0);visibility:visible}
+.sheet-grip{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 12px}
+
+/* ---------- Drawer（Hamburger） ---------- */
+.drawer-overlay{position:fixed;inset:0;background:rgba(15,27,51,.45);z-index:50}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:290px;max-width:86vw;background:#fff;z-index:51;padding:18px;transform:translateX(-100%);transition:transform .25s ease;overflow:auto}
+.drawer.open{transform:none}
+.drawer-item{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:12px;border-radius:12px;min-height:48px}
+.drawer-item:hover{background:var(--fog)}
+.drawer-item.active{background:var(--river);color:#fff}
+.drawer-item.locked{opacity:.45}
+
+/* ---------- 作品牆 ---------- */
+.work{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.work-title{font-weight:700;line-height:1.4}
+
+/* ---------- 教師主控台 ---------- */
+.stat{border-radius:12px;padding:12px 14px;border:1px solid}
+.stat-n{font-size:26px;font-weight:900;line-height:1.2}
+.stat-blue{background:#e4ecf8;border-color:#c5d5ee;color:var(--river-2)}
+.stat-green{background:var(--green-bg);border-color:#bfe2cd;color:var(--green)}
+.stat-gold{background:var(--gold-bg);border-color:#efd9a2;color:#7a5a12}
+.stat-red{background:var(--red-bg);border-color:#f1c3bd;color:var(--red)}
+.seg{display:inline-flex;background:var(--fog-2);border-radius:12px;padding:3px}
+.seg button{min-height:38px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.table th{background:var(--fog);text-align:left;padding:10px 12px;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.table tr:hover td{background:#fafbfd}
+.clamp-2,.clamp-4{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.clamp-2{-webkit-line-clamp:2}
+.clamp-4{-webkit-line-clamp:4}
+.mini-bar{height:8px;background:var(--fog-2);border-radius:999px;overflow:hidden;min-width:80px}
+.mini-fill{height:100%;background:var(--river-2)}
+.mini-fill.full{background:var(--green)}
+.field-block{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.field-label{font-size:12px;font-weight:700;color:var(--ink-3)}
+.kebab-menu{position:fixed;z-index:70;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:6px;min-width:170px}
+.kebab-item{display:flex;width:100%;gap:8px;align-items:center;padding:10px 12px;border-radius:8px;font-size:14px;text-align:left}
+.kebab-item:hover{background:var(--fog)}
+.kebab-item.danger{color:var(--red)}
+.kebab-btn{width:36px;height:36px;border-radius:8px;font-size:20px;line-height:1;color:var(--ink-2)}
+.kebab-btn:hover{background:var(--fog)}
+
+/* ---------- Footer ---------- */
+.footer{background:#fff;border-top:1px solid var(--line);padding:16px 0;font-size:13px;color:var(--ink-3)}
+.link-btn{color:var(--river-2);text-decoration:underline;font-size:13px}
+
+/* ---------- 響應式 ---------- */
+.only-mobile{display:none}
+@media (max-width:760px){
+  .only-mobile{display:inline-flex}
+  .only-desktop{display:none}
+  .brand-title{font-size:17px}
+  .card{padding:16px}
+  .card-title{font-size:19px}
+  .main{padding-top:14px}
+  .toast-box{left:16px;right:16px;top:74px;bottom:auto}
+  .modal{padding:18px}
+}
+
+/* ---------- 拒菸拒檳小劇場專屬元件 ---------- */
+.smoke-line{position:absolute;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 22px);opacity:.7;pointer-events:none}
+.bob{display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-4deg)}}
+.chip.on{background:var(--river);color:#fff;border-color:var(--river)}
+.chip.right{background:var(--green);color:#fff;border-color:var(--green)}
+.chip.wrong{background:var(--red-bg);color:var(--red);border-color:#f1c3bd}
+.fact{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:0;padding:12px 14px}
+.fact-title{font-weight:700}
+/* v1.1 第三關：車城的黃金球（動畫＋大字＋影片） */
+.fact-big{position:relative;overflow:hidden;background:linear-gradient(180deg,#eef7fb 0%,#fffdf3 100%);border-left-width:6px;padding:16px 18px;animation:factIn .7s ease-out both}
+.fact-big .fact-title{font-size:22px;display:flex;align-items:center;gap:8px}
+.fact-big .fact-text{font-size:20px;line-height:1.8;margin-top:6px}
+.fact-big .fact-note{font-size:16px;color:var(--muted,#666);margin-top:6px}
+.onion-sway{display:inline-block;transform-origin:50% 90%;animation:sway 2.4s ease-in-out infinite}
+.wind-line{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(120,170,200,0),rgba(120,170,200,.7),rgba(120,170,200,0));animation:wind 3.2s linear infinite;pointer-events:none}
+.wind-line.w1{top:18px;width:120px;animation-delay:0s}
+.wind-line.w2{top:46px;width:80px;animation-delay:1.1s}
+.wind-line.w3{top:74px;width:140px;animation-delay:2.1s}
+@keyframes factIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes wind{from{left:100%}to{left:-160px}}
+.video-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.video-box{margin-top:10px;border-radius:12px;overflow:hidden;background:#000}
+.video-box video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+/* v1.3 直式影片：整支看得到，不超過畫面高度 */
+.video-box.portrait video{width:min(100%,calc(min(72vh,640px)*9/16));height:auto;aspect-ratio:9/16;margin:0 auto}
+@media (max-width:600px){.fact-big .fact-title{font-size:19px}.fact-big .fact-text{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.fact-big,.onion-sway,.wind-line{animation:none}.wind-line{display:none}}
+.tactic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tactic.ok{border-color:#9fd3b3;background:#f6fcf8}
+.tactic.ng{border-color:#f0b6b0;background:#fff8f7}
+.tactic-line{font-weight:700;font-size:16px;margin-bottom:8px}
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.panel.mine{border-color:var(--river-2);background:#f4f9f7}
+.panel.theirs{background:var(--fog);opacity:.8}
+.panel-no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--river);color:#fff;font-weight:900;font-size:14px;margin-right:6px}
+.carousel{position:relative}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-slide{flex:0 0 100%;scroll-snap-align:start}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.car-dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.car-dot.on{background:var(--river)}
+.comic{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.comic-cell{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px;font-size:14px;line-height:1.6;min-height:110px}
+.comic-cell .say{display:block;margin-top:6px;background:var(--gold-bg);border-radius:10px;padding:4px 8px;font-weight:500}
+.tech-tag{display:inline-block;margin-top:6px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--green-bg);color:var(--green)}
+.care-note{background:var(--green-bg);color:var(--green);border-radius:12px;padding:10px 14px;font-size:14px}
+.tips-list>div+div{margin-top:10px}
+
+.say-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;vertical-align:middle;flex-shrink:0}
+.say-btn:hover{background:var(--fog)}
+.brand-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.pick{border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;text-align:center;cursor:pointer;font-size:15px;line-height:1.5}
+.pick.on{border-color:var(--river-2);background:#f2f8f5;font-weight:700}
+.pick.right{border-color:var(--green);background:var(--green-bg)}
+.pick.wrong{border-color:#f0b6b0;background:var(--red-bg)}
+.fix-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+
+/* ---------- Canva 闖關共用補充 ---------- */
+.tip-word{border-bottom:2px dotted var(--river-2);font-weight:700;cursor:help;position:relative;outline:none}
+.tip-word:hover::after,.tip-word:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:20;width:220px;background:#2a2230;color:#fff;font-size:13px;font-weight:400;line-height:1.5;border-radius:8px;padding:6px 10px;box-shadow:var(--shadow)}
+.privacy-note{background:var(--gold-bg);border:1px solid #efd9a2;color:#6b4e10;border-radius:12px;padding:10px 14px;font-size:14px}
+.rubric-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:start}
+.rubric-row+.rubric-row{margin-top:10px}
+.rubric-name{font-weight:700;padding-top:12px}
+.score-big{font-size:28px;font-weight:900;color:var(--river)}
+@media (max-width:600px){.rubric-row{grid-template-columns:1fr}.rubric-name{padding-top:0}}
+
+/* ---------- 打字王：打字引擎 ---------- */
+.privacy-note{background:var(--gold-bg);border:1px solid #efd9a2;color:#6b4e10;border-radius:12px;padding:10px 14px;font-size:14px}
+.tier-1{background:var(--green-bg);color:var(--green)}
+.tier-2{background:var(--fog-2);color:var(--river)}
+.tier-3{background:#fdebdc;color:#8a3d10}
+.tp-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tp-stat{background:var(--fog);border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}
+.tp-stat-k{font-size:12px;color:var(--ink-2)}
+.tp-stat-v{font-size:20px;font-weight:900;line-height:1.3}
+.tp-arena{display:grid;grid-template-columns:96px minmax(0,1fr) 220px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.tp-onion{width:96px;height:110px}
+.tp-center{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.tp-target{min-width:120px;min-height:110px;padding:8px 18px;border-radius:24px;border:5px solid var(--red);background:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-size:72px;font-weight:900;line-height:1.1;text-align:center;word-break:break-all}
+.tp-target-word{font-size:40px;min-height:90px}
+.tp-target.ok{animation:tpok .35s ease-out;border-color:var(--green)}
+.tp-target.bad{animation:tpbad .35s ease-out;border-color:#c0392b}
+@keyframes tpok{0%{transform:scale(1.08);background:var(--green-bg)}100%{transform:none}}
+@keyframes tpbad{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tp-han{font-size:64px}
+.tp-parts{display:flex;gap:4px;font-size:40px;font-weight:700}
+.tp-parts span{padding:0 4px;border-bottom:4px solid transparent;color:var(--ink-3)}
+.tp-parts span.done{color:var(--green)}
+.tp-parts span.cur{color:var(--ink);border-bottom-color:var(--red)}
+.tp-latin{font-size:56px;font-family:system-ui,sans-serif}
+.tp-input{max-width:420px;font-size:24px;text-align:center;min-height:56px}
+.tp-tip{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6}
+.tp-goal .xp-bar{margin-top:4px}
+.tp-kb{display:flex;flex-direction:column;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;overflow-x:auto}
+.tp-kb-row{display:flex;gap:6px}
+.tp-key{width:50px;height:48px;border-radius:10px;border:1px solid #e0d6cc;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1.1;flex-shrink:0}
+.tp-key.bump{border:2px solid var(--ink)}
+.tp-key.target{outline:4px solid var(--red);outline-offset:1px;transform:translateY(-2px)}
+.tp-zy{font-size:18px}
+.tp-en{font-size:11px;color:var(--ink-2);font-weight:500}
+.tp-space{width:300px;height:40px;font-size:14px;font-weight:500}
+.f-lp{background:#F6D5DF}.f-lr{background:#FBE3B8}.f-lm{background:#D9EFD6}.f-li{background:#CFE3F7}
+.f-ri{background:#E6D8F2}.f-rm{background:#D9EFD6}.f-rr{background:#FBE3B8}.f-rp{background:#F6D5DF}.f-th{background:#EEEAE4}
+.tp-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px}
+.tp-legend span{display:inline-flex;align-items:center;gap:6px}
+.tp-legend i{display:inline-block;width:16px;height:16px;border-radius:4px}
+.tp-legend-target{background:#fff;outline:3px solid var(--red)}
+.lv-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+/* 獎狀 */
+.cert{max-width:560px;margin:0 auto;background:#fffdf7;border:6px double var(--gold);border-radius:16px;padding:24px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cert-top{font-size:14px;color:var(--ink-2);letter-spacing:.1em}
+.cert-onion{width:72px;height:82px}
+.cert-title{font-family:'Noto Serif TC',serif;font-size:36px;font-weight:900;letter-spacing:.3em;color:#8a5a00}
+.cert-name{font-size:24px;font-weight:900}
+.cert-text{font-size:15px;line-height:1.8;max-width:420px}
+.cert-award{font-family:'Noto Serif TC',serif;font-size:30px;font-weight:900;color:var(--river)}
+.cert-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;max-width:420px;margin-top:6px}
+.cert-scores div{background:var(--fog);border-radius:10px;padding:6px 8px;font-size:13px;display:flex;justify-content:space-between;gap:6px}
+.cert-foot{font-size:12px;color:var(--ink-3);margin-top:6px}
+@media (max-width:760px){
+  .tp-arena{grid-template-columns:72px minmax(0,1fr)}
+  .tp-onion{width:72px;height:82px}
+  .tp-tip{grid-column:1 / -1}
+  .tp-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tp-target{font-size:56px;min-height:90px}
+  .tp-target-word{font-size:30px}
+  .tp-key{width:34px;height:42px;font-size:15px}
+  .tp-zy{font-size:15px}
+  .tp-space{width:200px}
+  .tp-kb{align-items:flex-start}
+}
+
+/* ⚠️ .hidden 必須放在所有 display 規則之後 */
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<!-- ============ Header ============ -->
+<header class="header">
+  <div class="smoke-line"></div>
+  <div class="wrap header-in">
+    <button class="icon-btn only-mobile hidden" id="hamburgerBtn" aria-label="開啟關卡選單" onclick="openDrawer()">☰</button>
+    <span class="bob" style="font-size:28px" aria-hidden="true">🧅</span>
+    <div class="brand">
+      <div class="brand-sub">車城國小｜三年級 資訊課・落山風資訊科技島 海口</div>
+      <div class="brand-title">洋蔥寶寶打字王</div>
+    </div>
+    <span class="user-chip only-desktop hidden" id="userChip"></span>
+    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.0</button>
+  </div>
+</header>
+<div class="env-banner" id="envBanner"></div>
+<div class="err-banner hidden" id="errBanner">⚠️ 系統暫時無法連線，請確認網路後重新整理頁面。</div>
+
+<main class="main">
+<div class="wrap">
+
+  <!-- ============ 登入 ============ -->
+  <section id="viewLogin">
+    <div class="grid-2">
+      <div class="card stack">
+        <div class="tag tag-green">⌨️ 今天的任務</div>
+        <div class="card-title">幫洋蔥寶寶把字母種子種回去 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('落山風一吹，海口的洋蔥田被吹亂了，田裡的字母種子和注音種子散落一地。洋蔥寶寶要靠你的手指，把種子一顆一顆種回去，成為車城打字王！')">🔊</button></div>
+        <p class="card-sub">落山風一吹，<b>海口</b>的洋蔥田被吹亂了，字母種子和注音種子散落一地。洋蔥寶寶要靠你的手指，把種子一顆一顆種回去，成為<b>車城打字王</b>！</p>
+        <div class="scene small">
+          🌱 基礎・洋蔥發芽：第 1～4 關　認識鍵盤、基準鍵<br>
+          🌿 進階・洋蔥長大：第 5～8 關　注音、大寫、注音輸入法<br>
+          🧅 挑戰・洋蔥收成：第 9～11 關　限時打語詞和句子<br>
+          🏆 第 12 關　領獎狀，交到作品畫廊
+        </div>
+        <div class="privacy-note">⌨️ 打字關要用<b>有實體鍵盤的電腦</b>。手機或平板可以看進度，打字請到電腦教室。</div>
+      </div>
+      <div class="card stack">
+        <div class="section-title">🪪 學習護照登入</div>
+        <div>
+          <label class="label" for="loginClass">班級（三個數字）</label>
+          <input class="input" id="loginClass" placeholder="301" inputmode="numeric" maxlength="3" autocomplete="off">
+          <div class="small muted mt-1">三年一班就寫 301，三年二班寫 302</div>
+        </div>
+        <div>
+          <label class="label" for="loginSeat">座號</label>
+          <input class="input" id="loginSeat" placeholder="7" inputmode="numeric" maxlength="2" autocomplete="off">
+        </div>
+        <div class="small muted">不用打名字，網站只記班級和座號。</div>
+        <div class="field-err hidden" id="loginErr"></div>
+        <button class="btn btn-primary btn-block" id="loginBtn" onclick="doLogin()">🧅 開始種洋蔥</button>
+        <div id="loginSkel" class="hidden"><div class="skel skel-lg"></div><div class="skel"></div><div class="skel" style="width:60%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 闖關 ============ -->
+  <section id="viewQuest" class="hidden">
+    <div class="card card-tight" style="margin-bottom:14px">
+      <div class="row between">
+        <div class="row" style="min-width:0">
+          <span style="font-size:26px">⌨️</span>
+          <div style="min-width:0">
+            <div style="font-weight:700" id="passportName"></div>
+            <div class="small muted" id="passportInfo"></div>
+          </div>
+        </div>
+        <div class="row-wrap" style="justify-content:flex-end"><span class="tag" id="saveStatus">☁️ 自動存檔</span><span class="tag tag-gold" id="xpTag">0 XP</span></div>
+      </div>
+      <div class="xp-bar mt-2"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+    </div>
+
+    <nav class="stepper only-desktop" id="stepper"></nav>
+
+    <!-- 第1關 -->
+    <div class="stage hidden" id="stage-1">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-1">基礎・洋蔥發芽篇</span><span class="tag tag-blue">第一關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🌱 找到凸點小種子 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('找到凸點小種子。落山風把字母種子吹亂了！先找到 F 和 J 上面的小凸點，兩隻食指放上去，其他手指排在旁邊，這就是「基準鍵」。看到哪個字母，就按哪個鍵。')">🔊</button></div>
+        <p class="card-sub">落山風把字母種子吹亂了！先找到 F 和 J 上面的小凸點，兩隻食指放上去，其他手指排在旁邊，這就是「基準鍵」。看到哪個字母，就按哪個鍵。</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・坐正，眼睛看螢幕，不要一直低頭看鍵盤。</div><div>・左手：小指 A、無名指 S、中指 D、食指 F；右手：食指 J、中指 K、無名指 L、小指 ;</div><div>・G 和 H 用食指往旁邊一步按，按完回到凸點。</div></div>
+        </details>
+        <div class="stack" id="tp-1"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(1)">完成，前往第二關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第2關 -->
+    <div class="stage hidden" id="stage-2">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-1">基礎・洋蔥發芽篇</span><span class="tag tag-blue">第二關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🌱 上排長葉子 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('上排長葉子。種子發芽了，要往上長葉子！這關練上排的 Q W E R T Y U I O P，手指往上一步按，按完一定要回到基準鍵。')">🔊</button></div>
+        <p class="card-sub">種子發芽了，要往上長葉子！這關練上排的 Q W E R T Y U I O P，手指往上一步按，按完一定要回到基準鍵。</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・每根手指負責的鍵是往上斜一格，例如左手中指 D 往上就是 E。</div><div>・按完就回家（回到基準鍵），下一個才不會按錯。</div></div>
+        </details>
+        <div class="stack" id="tp-2"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(2)">完成，前往第三關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第3關 -->
+    <div class="stage hidden" id="stage-3">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-1">基礎・洋蔥發芽篇</span><span class="tag tag-blue">第三關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🌱 下排長根根 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('下排長根根。葉子長好了，根也要往下長！這關練下排的 Z X C V B N M，還有逗號和句號。')">🔊</button></div>
+        <p class="card-sub">葉子長好了，根也要往下長！這關練下排的 Z X C V B N M，還有逗號和句號。</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・手指往下斜一格，例如右手食指 J 往下就是 M。</div><div>・B 用左手食指，N 用右手食指。</div></div>
+        </details>
+        <div class="stack" id="tp-3"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(3)">完成，前往第四關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第4關 -->
+    <div class="stage hidden" id="stage-4">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-1">基礎・洋蔥發芽篇</span><span class="tag tag-blue">第四關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🌱 落山風字母大亂鬥 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('落山風字母大亂鬥。落山風颳起來了！60 秒內把飛過來的字母一個一個按掉。這次螢幕不會先告訴你鍵在哪裡，按錯了才會提示。')">🔊</button></div>
+        <p class="card-sub">落山風颳起來了！60 秒內把飛過來的字母一個一個按掉。這次螢幕不會先告訴你鍵在哪裡，按錯了才會提示。</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・答對 +5 分，答錯 -1 分。</div><div>・急的時候更要回到基準鍵，才不會亂按。</div><div class="small"><b>過關條件：</b><span id="pass-4">（讀取中）</span></div></div>
+        </details>
+        <div class="stack" id="tp-4"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(4)">完成，前往第五關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第5關 -->
+    <div class="stage hidden" id="stage-5">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-2">進階・洋蔥長大篇</span><span class="tag tag-blue">第五關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🌿 注音種子地圖 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('注音種子地圖。洋蔥田裡也埋了注音種子！電腦鍵盤上每個鍵都有一個注音。這關看到注音，就按有那個注音的鍵。先把輸入法切成「英」。')">🔊</button></div>
+        <p class="card-sub">洋蔥田裡也埋了注音種子！電腦鍵盤上每個鍵都有一個注音。這關看到注音，就按有那個注音的鍵。先把輸入法切成「英」。</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・不用開注音輸入法，網站會自己把按鍵變成注音。</div><div>・按錯時，下面的鍵盤會把正確的鍵圈起來。</div><div>・停 5 秒沒按，也會給你提示。</div></div>
+        </details>
+        <div class="stack" id="tp-5"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(5)">完成，前往第六關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第6關 -->
+    <div class="stage hidden" id="stage-6">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-2">進階・洋蔥長大篇</span><span class="tag tag-blue">第六關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🌿 拼出洋蔥的聲音 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('拼出洋蔥的聲音。一個字是由幾個注音加聲調拼出來的。例如「洋」是 ㄧ、ㄤ，再加二聲 ˊ。這關依序按出每個字的注音和聲調。')">🔊</button></div>
+        <p class="card-sub">一個字是由幾個注音加聲調拼出來的。例如「洋」是 ㄧ、ㄤ，再加二聲 ˊ。這關依序按出每個字的注音和聲調。</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・二聲 ˊ 按 6、三聲 ˇ 按 3、四聲 ˋ 按 4、輕聲 ˙ 按 7。</div><div>・一聲在注音輸入法要按空白鍵，所以一聲的字最後要按空白鍵。</div></div>
+        </details>
+        <div class="stack" id="tp-6"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(6)">完成，前往第七關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第7關 -->
+    <div class="stage hidden" id="stage-7">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-2">進階・洋蔥長大篇</span><span class="tag tag-blue">第七關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🌿 Shift 變身大洋蔥 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('Shift 變身大洋蔥。英文字母有大寫和小寫。大寫要先按住 Shift 不放，再按字母，就像洋蔥寶寶變身！這關照大小寫打出英文單字。')">🔊</button></div>
+        <p class="card-sub">英文字母有大寫和小寫。大寫要先按住 Shift 不放，再按字母，就像洋蔥寶寶變身！這關照大小寫打出英文單字。</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・左手按的字母要大寫，用右手小指按右邊的 Shift；右手按的字母，用左手小指按左邊的 Shift。</div><div>・這關要求正確率，也要求速度。</div><div class="small"><b>過關條件：</b><span id="pass-7">（讀取中）</span></div></div>
+        </details>
+        <div class="stack" id="tp-7"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(7)">完成，前往第八關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第8關 -->
+    <div class="stage hidden" id="stage-8">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-2">進階・洋蔥長大篇</span><span class="tag tag-blue">第八關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🌿 種下車城字 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('種下車城字。現在要真的用注音輸入法打字了！把輸入法切成「中」，打出車城的地名。打完選對字，按 Enter。')">🔊</button></div>
+        <p class="card-sub">現在要真的用注音輸入法打字了！把輸入法切成「中」，打出車城的地名。打完選對字，按 Enter。</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・拼完注音按聲調鍵，螢幕會出現字，按 Enter 或空白鍵選字。</div><div>・選錯字可以用方向鍵挑別的字，或按 Backspace 重打。</div><div>・打得完全一樣會自動算對。</div></div>
+        </details>
+        <div class="stack" id="tp-8"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(8)">完成，前往第九關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第9關 -->
+    <div class="stage hidden" id="stage-9">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-3">挑戰・洋蔥收成篇</span><span class="tag tag-blue">第九關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🧅 三年級語詞收成 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('三年級語詞收成。洋蔥要收成了！3 分鐘內打出越多語詞越好，每打對一個就收成一顆洋蔥。')">🔊</button></div>
+        <p class="card-sub">洋蔥要收成了！3 分鐘內打出越多語詞越好，每打對一個就收成一顆洋蔥。</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・打完一個詞，打對會自動跳下一個。</div><div>・卡住的詞可以先打錯按 Enter，換下一個。</div><div class="small"><b>過關條件：</b><span id="pass-9">（讀取中）</span></div></div>
+        </details>
+        <div class="stack" id="tp-9"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(9)">完成，前往第十關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第10關 -->
+    <div class="stage hidden" id="stage-10">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-3">挑戰・洋蔥收成篇</span><span class="tag tag-blue">第十關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🧅 落山風短句 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('落山風短句。這關要打完整的句子，句尾的標點符號也要打。全形的「。」「！」在注音輸入法下按句號鍵和 Shift＋1。')">🔊</button></div>
+        <p class="card-sub">這關要打完整的句子，句尾的標點符號也要打。全形的「。」「！」在注音輸入法下按句號鍵和 Shift＋1。</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・逗號、句號：在注音輸入法下直接按「,」「.」鍵（有些電腦要按 Ctrl＋, 叫出標點）。</div><div>・驚嘆號：Shift＋1。</div></div>
+        </details>
+        <div class="stack" id="tp-10"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(10)">完成，前往第十一關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第11關 -->
+    <div class="stage hidden" id="stage-11">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tier-3">挑戰・洋蔥收成篇</span><span class="tag tag-blue">第十一關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🧅 車城打字王大賽 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('車城打字王大賽。最後的大賽！3 分鐘內打出語詞、地名和句子，答對 +5 分、答錯 -1 分。拿到最高分，就是車城打字王！')">🔊</button></div>
+        <p class="card-sub">最後的大賽！3 分鐘內打出語詞、地名和句子，答對 +5 分、答錯 -1 分。拿到最高分，就是車城打字王！</p>
+        <details class="acc">
+          <summary>小撇步與過關方法</summary>
+          <div class="acc-body small stack"><div>・可以重複挑戰，網站會記住你的最高分。</div><div>・打完記得到第十二關領獎狀。</div><div class="small"><b>過關條件：</b><span id="pass-11">（讀取中）</span></div></div>
+        </details>
+        <div class="stack" id="tp-11"></div>
+        <div class="row-wrap"><button class="btn btn-primary" onclick="finishLevel(11)">完成，前往第十二關 →</button></div>
+      </div>
+    </div>
+
+    <!-- 第12關 -->
+    <div class="stage hidden" id="stage-12">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tag-gold">🏆 收成</span><span class="tag tag-blue">第十二關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🏆 領獎狀、交作品 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('領獎狀、交作品。把下面的獎狀截圖，交到學生作品畫廊，再寫兩題心得，就完成闖關了。')">🔊</button></div>
+        <p class="card-sub">把下面的獎狀截圖，交到<b>學生作品畫廊</b>，再寫兩題心得，就完成闖關了。</p>
+        <div id="certBox"></div>
+        <details class="acc" open>
+          <summary>怎麼截圖、怎麼交</summary>
+          <div class="acc-body small stack">
+            <div>① 按鍵盤 <b>Windows 鍵 ＋ Shift ＋ S</b>，框起獎狀，存成圖片（Chromebook：Ctrl ＋ Shift ＋ 視窗切換鍵）</div>
+            <div>② 打開學生作品畫廊，上傳到「<b data-cfg-text="galleryFolder"></b>」</div>
+            <div>③ 上傳時只寫班級和座號，不要寫全名</div>
+            <a class="btn btn-dark btn-sm" data-cfg-href="galleryUrl" href="#" target="_blank" rel="noopener" style="align-self:flex-start">🖼️ 打開學生作品畫廊 ↗</a>
+          </div>
+        </details>
+        <label class="check"><input type="checkbox" id="galleryDone"> <span>我已經把獎狀截圖交到學生作品畫廊了</span></label>
+        <div class="section-title mt-2">✍️ 心得（每題至少 <span class="minReflect">10</span> 字）</div>
+        <div class="stack" id="reflectPreview"></div>
+        <button class="btn btn-primary btn-block" onclick="openSheet()">✍️ 開始寫心得</button>
+      </div>
+    </div>
+
+    <!-- 完成 -->
+    <div class="stage hidden" id="stage-13">
+      <div class="card stack center">
+        <div class="badge-big">🧅</div>
+        <div class="card-title">闖關完成！你是「車城打字王」</div>
+        <p class="card-sub" id="doneSummary"></p>
+        <div class="row-wrap" style="justify-content:center">
+          <button class="btn btn-ghost" onclick="goStage(11)">⌨️ 再挑戰大賽</button>
+          <button class="btn btn-ghost" onclick="openSheet()">✏️ 修改心得</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 教師主控台 ============ -->
+  <section id="viewTeacher" class="hidden">
+    <div class="row between" style="margin-bottom:14px">
+      <div class="card-title">👩‍🏫 教師主控台</div>
+      <button class="btn btn-ghost btn-sm" onclick="exitTeacher()">← 返回學生端</button>
+    </div>
+    <div class="grid-4" id="statsBox"></div>
+    <div class="card card-tight mt-2">
+      <div class="row-wrap between">
+        <div class="seg" id="viewSeg">
+          <button data-mode="table" class="on" onclick="setTeacherView('table')">📋 表格</button>
+          <button data-mode="list" onclick="setTeacherView('list')">📝 清單</button>
+          <button data-mode="card" onclick="setTeacherView('card')">🖼️ 圖卡</button>
+        </div>
+        <div class="row-wrap">
+          <select class="select" id="dateFilter" style="width:auto;min-height:40px" onchange="renderStudents()"></select>
+          <select class="select hidden" id="focusField" style="width:auto;min-height:40px" onchange="renderStudents()"></select>
+          <button class="btn btn-ghost btn-sm" onclick="loadStudents()">🔄 重新整理</button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-2" id="teacherBox"></div>
+  </section>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap row-wrap between">
+    <span>車城國小資訊老師徐吉德整理製作@2026 ｜ <span id="footerVersion"></span></span>
+    <button class="link-btn" onclick="openTeacherLogin()">教師後台</button>
+  </div>
+</footer>
+
+<!-- Drawer（Hamburger） -->
+<div class="drawer-overlay hidden" id="drawerOverlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-label="關卡選單">
+  <div class="row between" style="margin-bottom:10px">
+    <b>🗺️ 闖關地圖</b>
+    <button class="close-x" onclick="closeDrawer()" aria-label="關閉">✕</button>
+  </div>
+  <div id="drawerList"></div>
+  <div class="field-block">
+    
+    <button class="drawer-item" onclick="closeDrawer();logout()">🚪 登出</button>
+  </div>
+</aside>
+
+<!-- Bottom Sheet：心得 -->
+<div class="sheet-overlay hidden" id="sheetOverlay" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="撰寫心得">
+  <div class="sheet-grip"></div>
+  <div class="row between">
+    <div class="section-title">✍️ 打字王心得</div>
+    <button class="close-x" onclick="closeSheet()" aria-label="關閉">✕</button>
+  </div>
+  <div class="stack mt-2" id="reflectForm"></div>
+  <div class="row-wrap mt-3">
+    <button class="btn btn-ghost" onclick="saveDraft()">💾 暫存</button>
+    <button class="btn btn-primary" style="flex:1" id="reflectSubmitBtn" onclick="submitReflections()">🧅 送出心得，完成闖關</button>
+  </div>
+</div>
+
+
+<!-- Modal -->
+<div class="overlay hidden" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="close-x" onclick="closeModal()" aria-label="關閉">✕</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<div class="kebab-menu hidden" id="kebabMenu"></div>
+<div class="toast-box" id="toastBox"></div>
+<script>
+/* ===================== 單元設定：洋蔥寶寶打字王（三年級） ===================== */
+// ⚠️ 部署 GAS 後，把 Web App 網址貼在這裡
+const DEFAULT_GAS_URL = '';
+const APP_VERSION = 'v1.0';
+const CHANGELOG = [
+  { version: 'v1.0', date: '2026-12-22', desc: '初版：三階 11 個打字關＋領獎狀交作品（基礎・洋蔥發芽：基準鍵、上排、下排、60 秒字母大亂鬥；進階・洋蔥長大：注音鍵位、注音拼音、Shift 大寫、注音輸入法打車城地名；挑戰・洋蔥收成：3 分鐘語詞、落山風短句、車城打字王大賽），班級＋座號登入、不存姓名，成績存到試算表，教師主控台表格／清單／圖卡三檢視。各關過關門檻、畫廊網址都在試算表 Config 修改。' }
+];
+
+let config = {
+  minReflectChars: 10,
+  galleryUrl: 'https://st887105.github.io/20261129/',
+  galleryFolder: '老師說的資料夾',
+  l4PassScore: 10,
+  l7MinWpm: 6,
+  l9PassCorrect: 15,
+  l11PassScore: 50
+};
+
+/* ---------- 鍵盤資料 ---------- */
+const KB_ROWS = [
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-'],
+  ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';'],
+  ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/']
+];
+const FINGER_OF = {};
+[['lp', '1qaz'], ['lr', '2wsx'], ['lm', '3edc'], ['li', '45rtfgvb'], ['ri', '67yuhjnm'], ['rm', '8ik,'], ['rr', '9ol.'], ['rp', '0-p;/']]
+  .forEach(([f, ks]) => ks.split('').forEach(k => FINGER_OF[k] = f));
+FINGER_OF[' '] = 'th';
+const FINGER_NAME = { lp: '左手小指', lr: '左手無名指', lm: '左手中指', li: '左手食指', ri: '右手食指', rm: '右手中指', rr: '右手無名指', rp: '右手小指', th: '大拇指' };
+const CODE_CHAR = { Semicolon: ';', Comma: ',', Period: '.', Slash: '/', Minus: '-', Space: ' ', Quote: "'" };
+// 大千式注音鍵盤（微軟注音預設排列）
+const ZHUYIN_OF = { '1': 'ㄅ', q: 'ㄆ', a: 'ㄇ', z: 'ㄈ', '2': 'ㄉ', w: 'ㄊ', s: 'ㄋ', x: 'ㄌ', e: 'ㄍ', d: 'ㄎ', c: 'ㄏ', r: 'ㄐ', f: 'ㄑ', v: 'ㄒ', '5': 'ㄓ', t: 'ㄔ', g: 'ㄕ', b: 'ㄖ', y: 'ㄗ', h: 'ㄘ', n: 'ㄙ', u: 'ㄧ', j: 'ㄨ', m: 'ㄩ', '8': 'ㄚ', i: 'ㄛ', k: 'ㄜ', ',': 'ㄝ', '9': 'ㄞ', o: 'ㄟ', l: 'ㄠ', '.': 'ㄡ', '0': 'ㄢ', p: 'ㄣ', ';': 'ㄤ', '/': 'ㄥ', '-': 'ㄦ', '6': 'ˊ', '3': 'ˇ', '4': 'ˋ', '7': '˙', ' ': '一聲' };
+const KEY_OF_ZHUYIN = {};
+Object.keys(ZHUYIN_OF).forEach(k => KEY_OF_ZHUYIN[ZHUYIN_OF[k]] = k);
+const ZHUYIN_37 = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'.split('');
+
+/* ---------- 題庫（全部自編，不取自教科書或其他網站） ---------- */
+// 注音：一聲在微軟注音要按空白鍵，所以最後一個是「一聲」
+const SYLLABLES = [
+  ['洋', 'ㄧㄤˊ'], ['蔥', 'ㄘㄨㄥ'], ['風', 'ㄈㄥ'], ['海', 'ㄏㄞˇ'], ['口', 'ㄎㄡˇ'], ['車', 'ㄔㄜ'], ['城', 'ㄔㄥˊ'],
+  ['星', 'ㄒㄧㄥ'], ['山', 'ㄕㄢ'], ['落', 'ㄌㄨㄛˋ'], ['蟹', 'ㄒㄧㄝˋ'], ['溫', 'ㄨㄣ'], ['泉', 'ㄑㄩㄢˊ'], ['田', 'ㄊㄧㄢˊ'],
+  ['花', 'ㄏㄨㄚ'], ['水', 'ㄕㄨㄟˇ'], ['天', 'ㄊㄧㄢ'], ['學', 'ㄒㄩㄝˊ'], ['校', 'ㄒㄧㄠˋ'], ['書', 'ㄕㄨ']
+];
+const SHIFT_WORDS = ['Onion', 'Wind', 'Sea', 'Star', 'Crab', 'Fish', 'Moon', 'Sun', 'Tree', 'Rain', 'Bird', 'Taiwan', 'Book', 'Cat', 'Dog'];
+const PLACE_WORDS = ['洋蔥', '海口', '陸蟹', '溫泉', '星星', '落山風', '車城', '田中', '統埔', '保力', '射寮', '後灣', '新街', '福安', '福興', '埔墘'];
+const G3_WORDS = ['朋友', '學校', '老師', '同學', '教室', '電腦', '鍵盤', '滑鼠', '海邊', '安全', '快樂', '謝謝', '早安', '晚安', '家人', '天空',
+  '太陽', '月亮', '雲朵', '小鳥', '蝴蝶', '花園', '運動', '跑步', '唱歌', '畫畫', '讀書', '寫字', '午餐', '水果', '西瓜', '香蕉',
+  '蘋果', '下雨', '颱風', '春天', '夏天', '秋天', '冬天', '公園', '圖書館', '操場', '鉛筆', '橡皮擦', '書包', '洋蔥'];
+const SENTENCES = ['落山風吹過海口。', '洋蔥寶寶長大了！', '車城的星星好亮。', '我會用雙手打字。', '陸蟹過馬路要小心！', '溫泉的水暖暖的。', '我愛車城的海。', '下課要喝水喔！'];
+
+/* ---------- 十一個打字關 ----------
+ * mode: key＝看字母按鍵（不必開輸入法）、timedKey＝限時按鍵計分、zhuyin＝看注音按鍵、syllable＝按完一個字的注音、
+ *       shift＝英文單字分大小寫、word＝用輸入法打字再按 Enter、timedWord＝限時打字
+ */
+const LEVELS = [
+  null,
+  { n: 1, tier: 1, mode: 'key', pool: 'asdfghjkl;', goal: 20, minAcc: 90, hint: 'always', name: '找到凸點小種子' },
+  { n: 2, tier: 1, mode: 'key', pool: 'qwertyuiop', mix: 'asdfjkl', goal: 25, minAcc: 85, hint: 'always', name: '上排長葉子' },
+  { n: 3, tier: 1, mode: 'key', pool: 'zxcvbnm,.', mix: 'asdfjkl', goal: 25, minAcc: 85, hint: 'always', name: '下排長根根' },
+  { n: 4, tier: 1, mode: 'timedKey', pool: 'abcdefghijklmnopqrstuvwxyz', secs: 60, plus: 5, minus: 1, passKey: 'l4PassScore', hint: 'wrong', name: '落山風字母大亂鬥' },
+  { n: 5, tier: 2, mode: 'zhuyin', pool: ZHUYIN_37, goal: 20, minAcc: 80, hint: 'wrong', name: '注音種子地圖' },
+  { n: 6, tier: 2, mode: 'syllable', items: SYLLABLES, goal: 12, minAcc: 80, hint: 'wrong', name: '拼出洋蔥的聲音' },
+  { n: 7, tier: 2, mode: 'shift', items: SHIFT_WORDS, goal: 10, minAcc: 80, wpmKey: 'l7MinWpm', hint: 'wrong', name: 'Shift 變身大洋蔥' },
+  { n: 8, tier: 2, mode: 'word', items: PLACE_WORDS, goal: 10, minAcc: 70, name: '種下車城字' },
+  { n: 9, tier: 3, mode: 'timedWord', items: G3_WORDS, secs: 180, plus: 1, minus: 0, passKey: 'l9PassCorrect', countCorrect: true, name: '三年級語詞收成' },
+  { n: 10, tier: 3, mode: 'word', items: SENTENCES, goal: 5, minAcc: 60, sentence: true, name: '落山風短句' },
+  { n: 11, tier: 3, mode: 'timedWord', items: G3_WORDS.concat(PLACE_WORDS, SENTENCES), secs: 180, plus: 5, minus: 1, passKey: 'l11PassScore', sentence: true, name: '車城打字王大賽' }
+];
+const TIER_NAME = { 1: '基礎・洋蔥發芽篇', 2: '進階・洋蔥長大篇', 3: '挑戰・洋蔥收成篇' };
+
+const UNIT = {
+  TOTAL_STEPS: 12,
+  storagePrefix: 'ctype_',
+  readAloud: true,
+  doneBadge: '🧅',
+  chipIcon: '⌨️',
+  doneTitle: '車城打字王',
+  STAGES: LEVELS.slice(1).map(l => ({ n: l.n, icon: ['', '🌱', '🌿', '🧅'][l.tier], title: l.name })).concat([{ n: 12, icon: '🏆', title: '領獎狀、交作品' }]),
+  TEXT_FIELDS: [],
+  SELECT_FIELDS: [],
+  RADIO_FIELDS: [],
+  CHECK_FIELDS: ['galleryDone'],
+  STATE_KEYS: ['typing'],
+  COUNTERS: [],
+  REFLECT_QS: [
+    { key: 'reflect1', q: '哪一關最難？你是怎麼過關的？', ph: '第 6 關最難，因為注音要一直找……後來我……' },
+    { key: 'reflect2', q: '打字的時候，手指要放在哪裡？眼睛要看哪裡？', ph: '兩隻食指放在 F 和 J 的凸點上，眼睛……' }
+  ],
+  ANSWER_FIELDS: [
+    { key: 'typing', label: '各關成績', icon: '⌨️', render: s => typingSummaryHtml(parseObj(s.typing)) },
+    { key: 'galleryDone', label: '獎狀交到畫廊', icon: '🖼️', render: s => s.galleryDone === '1' ? '✅ 已交' : '<span class="muted">—</span>' },
+    { key: 'reflect1', label: '最難的一關', icon: '💪' },
+    { key: 'reflect2', label: '手指和眼睛', icon: '👀' }
+  ],
+  TABLE_COLS: [
+    { label: '第4關分數', html: s => lvCell(parseObj(s.typing), 4) },
+    { label: '第7關每分字數', html: s => lvCell(parseObj(s.typing), 7) },
+    { label: '第9關答對', html: s => lvCell(parseObj(s.typing), 9) },
+    { label: '第11關分數', html: s => lvCell(parseObj(s.typing), 11) },
+    { label: '畫廊', html: s => s.galleryDone === '1' ? '✅' : '—' }
+  ],
+  autosaveScopes: '#stage-12',
+  init() {
+    document.addEventListener('keydown', tpKeydown, true);
+  },
+  applyConfig() {
+    [4, 7, 9, 11].forEach(n => { const el = document.getElementById('pass-' + n); if (el) el.textContent = passText(LEVELS[n]); });
+  },
+  afterFill() {},
+  renderStage(n) {
+    tpStop();
+    if (n >= 1 && n <= 11) tpRender(n);
+    if (n === 12) renderCert();
+  },
+  checkBeforeReflect() {
+    if (!document.getElementById('galleryDone').checked) { showToast('請先把獎狀截圖交到學生作品畫廊，再打勾', 'error'); return false; }
+    return true;
+  },
+  doneSummary: s => '你完成了全部 11 個打字關，成為車城打字王！總經驗值 ' + s.xp + ' XP。'
+};
+
+/* ===================== 打字引擎 ===================== */
+let tp = null;             // 目前這一回合
+let tpTimer = null;
+let tpKeyboardOk = false;  // 手機或平板：按下「我有接鍵盤」才開放
+const COARSE = (() => { try { return matchMedia('(hover: none) and (pointer: coarse)').matches; } catch (e) { return false; } })();
+
+function pickRand(arr, last) {
+  let x;
+  for (let i = 0; i < 6; i++) { x = arr[Math.floor(Math.random() * arr.length)]; if (x !== last) break; }
+  return x;
+}
+function levelPass(l) {
+  if (l.passKey) return Number(config[l.passKey]) || 0;
+  return 0;
+}
+function passText(l) {
+  if (l.mode === 'timedKey' || (l.mode === 'timedWord' && !l.countCorrect)) return l.secs + ' 秒內得到 ' + levelPass(l) + ' 分（答對 +' + l.plus + '、答錯 -' + l.minus + '）';
+  if (l.mode === 'timedWord') return l.secs / 60 + ' 分鐘內打對 ' + levelPass(l) + ' 個語詞';
+  const unit = { key: '個字母', zhuyin: '個注音', syllable: '個字', shift: '個單字', word: l.sentence ? '句' : '個詞' }[l.mode];
+  let t = '打對 ' + l.goal + ' ' + unit + '，正確率 ' + l.minAcc + '% 以上';
+  if (l.wpmKey) t += '，每分鐘至少 ' + (Number(config[l.wpmKey]) || 0) + ' 個字';
+  return t;
+}
+function tpResultOf(n) { return (state.typing && state.typing['L' + n]) || null; }
+
+function tpRender(n) {
+  const l = LEVELS[n], box = document.getElementById('tp-' + n);
+  if (!box) return;
+  // 同一時間只留一個打字區，避免重複的 id
+  for (let i = 1; i <= 11; i++) { const o = document.getElementById('tp-' + i); if (o && i !== n) o.innerHTML = ''; }
+  const r = tpResultOf(n);
+  const isKeyMode = ['key', 'timedKey', 'zhuyin', 'syllable', 'shift'].indexOf(l.mode) >= 0;
+  const lock = COARSE && !tpKeyboardOk;
+  box.innerHTML =
+    (lock ? '<div class="privacy-note stack"><div>📱 這台看起來是手機或平板。打字關要用<b>實體鍵盤</b>練習，請到電腦教室挑戰。</div><button type="button" class="btn btn-ghost btn-sm" style="align-self:flex-start" onclick="tpKeyboardOk=true;tpRender(' + n + ')">⌨️ 我有接實體鍵盤，開始練習</button></div>' : '') +
+    '<div class="tp-stats">' +
+      '<div class="tp-stat"><div class="tp-stat-k">' + (l.secs ? '剩餘時間' : '已經過') + '</div><div class="tp-stat-v" id="tpTime">' + (l.secs ? l.secs + ' 秒' : '0 秒') + '</div></div>' +
+      '<div class="tp-stat"><div class="tp-stat-k">' + (l.plus && !l.countCorrect ? '分數' : '答對') + '</div><div class="tp-stat-v" id="tpMain">0</div></div>' +
+      '<div class="tp-stat"><div class="tp-stat-k">答錯</div><div class="tp-stat-v" id="tpWrong">0</div></div>' +
+      '<div class="tp-stat"><div class="tp-stat-k">正確率</div><div class="tp-stat-v" id="tpAcc">—</div></div>' +
+      '<div class="tp-stat"><div class="tp-stat-k">每分鐘字數</div><div class="tp-stat-v" id="tpWpm">—</div></div>' +
+    '</div>' +
+    '<div class="tp-arena">' +
+      '<div class="tp-onion" aria-hidden="true">' + ONION_SVG + '</div>' +
+      '<div class="tp-center">' +
+        '<div class="small muted" id="tpAsk">' + (isKeyMode ? '按下「開始」，再看著這裡打字' : '按下「開始」，用注音輸入法打出下面的字') + '</div>' +
+        '<div class="tp-target' + (isKeyMode ? '' : ' tp-target-word') + '" id="tpTarget">' + (isKeyMode ? '🌱' : '洋蔥寶寶') + '</div>' +
+        (isKeyMode ? '' : '<input class="input tp-input" id="tpIn" autocomplete="off" autocapitalize="off" spellcheck="false" lang="zh-Hant" placeholder="在這裡打字，打完按 Enter" disabled>') +
+      '</div>' +
+      '<div class="tp-tip" id="tpTip" role="status">' + escapeHtml(startTip(l)) + '</div>' +
+    '</div>' +
+    '<div class="tp-goal"><div class="row between small muted"><span>洋蔥長大進度</span><span id="tpGoalTxt">' + escapeHtml(passText(l)) + '</span></div><div class="xp-bar"><div class="xp-fill" id="tpGoal" style="width:0%"></div></div></div>' +
+    (isKeyMode ? '<div class="tp-kb" id="tpKb">' + kbHtml(l) + '</div>' + fingerLegend() : '') +
+    '<div class="row-wrap">' +
+      '<button type="button" class="btn btn-dark" id="tpStartBtn" onclick="tpStart(' + n + ')"' + (lock ? ' disabled' : '') + '>' + (r ? '🔁 再挑戰一次' : '▶️ 開始') + '</button>' +
+      '<span class="small muted" id="tpBest">' + bestText(n) + '</span>' +
+    '</div>';
+}
+function startTip(l) {
+  if (l.mode === 'zhuyin' || l.mode === 'syllable') return '這兩關先把輸入法切成英文（按一下 Shift，右下角變成「英」）。看注音，按鍵盤上有那個注音的鍵。';
+  if (l.mode === 'shift') return '大寫字母要先按住 Shift 不放，再按字母。小寫字母直接按。';
+  if (l.mode === 'word' || l.mode === 'timedWord') return '把輸入法切成注音（右下角變成「中」）。打完一個詞，選對字，再按 Enter。';
+  if (l.n === 1) return '兩隻食指放在 F 和 J 的凸點上，其他手指排在旁邊，眼睛看螢幕不看鍵盤。';
+  return '手指先回到基準鍵 A S D F、J K L ;，按完再回來。';
+}
+function bestText(n) {
+  const r = tpResultOf(n);
+  if (!r) return '還沒挑戰';
+  return (r.passed ? '✅ 已過關｜' : '') + '最佳：' + resultLine(LEVELS[n], r.best || r);
+}
+function resultLine(l, r) {
+  if (!r) return '—';
+  if (l.mode === 'timedKey' || (l.mode === 'timedWord' && !l.countCorrect)) return r.score + ' 分';
+  if (l.countCorrect) return '答對 ' + r.correct + ' 個';
+  let t = '正確率 ' + r.acc + '%';
+  if (r.wpm !== undefined && r.wpm !== null) t += '、每分鐘 ' + r.wpm + ' 字';
+  return t;
+}
+
+function kbHtml(l) {
+  const zh = l.mode === 'zhuyin' || l.mode === 'syllable';
+  const rows = (zh || l.mode === 'shift') ? KB_ROWS : KB_ROWS.slice(1);
+  return rows.map((row, ri) => '<div class="tp-kb-row" style="padding-left:' + ((zh || l.mode === 'shift') ? ri : ri + 1) * 14 + 'px">' +
+    row.map(k => '<div class="tp-key f-' + FINGER_OF[k] + ((k === 'f' || k === 'j') ? ' bump' : '') + '" data-k="' + escapeHtml(k) + '">' +
+      (zh ? '<span class="tp-zy">' + ZHUYIN_OF[k] + '</span><span class="tp-en">' + escapeHtml(k.toUpperCase()) + '</span>' : escapeHtml(k.toUpperCase())) + '</div>').join('') + '</div>').join('') +
+    '<div class="tp-kb-row" style="justify-content:center"><div class="tp-key tp-space f-th" data-k=" ">空白鍵' + (zh ? '（一聲）' : '') + '</div></div>' +
+    (l.mode === 'shift' ? '<div class="small muted center">左右兩邊最下排外側都有 Shift 鍵</div>' : '');
+}
+function fingerLegend() {
+  return '<div class="tp-legend">' + ['lp', 'lr', 'lm', 'li', 'ri', 'rm', 'rr', 'rp'].map(f => '<span><i class="f-' + f + '"></i>' + FINGER_NAME[f] + '</span>').join('') + '<span><i class="tp-legend-target"></i>要按的鍵</span></div>';
+}
+
+/* ---------- 開始、計時、結束 ---------- */
+function tpStart(n) {
+  const l = LEVELS[n];
+  tpStop();
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  tp = { n: n, l: l, running: true, correct: 0, wrong: 0, score: 0, chars: 0, start: Date.now(), firstKey: 0, left: l.secs || 0, last: null, sylIdx: 0, wrongShown: false, hintAt: 0 };
+  document.getElementById('tpStartBtn').disabled = true;
+  document.getElementById('tpStartBtn').textContent = '⏳ 進行中…';
+  nextTarget();
+  if (l.secs) tp.firstKey = Date.now();
+  tpTimer = setInterval(tick, 250);
+  const inp = document.getElementById('tpIn');
+  if (inp) {
+    inp.disabled = false; inp.value = '';
+    inp.onkeydown = wordKeydown;
+    inp.oninput = wordInput;
+    inp.focus();
+  }
+  updateStats();
+}
+function tpStop() {
+  clearInterval(tpTimer);
+  tpTimer = null;
+  if (tp) tp.running = false;
+}
+function tick() {
+  if (!tp || !tp.running) return;
+  if (tp.n !== viewStep) { tpStop(); return; }
+  const el = document.getElementById('tpTime');
+  if (tp.l.secs) {
+    tp.left = Math.max(0, tp.l.secs - Math.floor((Date.now() - tp.firstKey) / 1000));
+    if (el) el.textContent = tp.left + ' 秒';
+    if (tp.left <= 0) { tpEnd(); return; }
+  } else if (tp.firstKey && el) el.textContent = Math.floor((Date.now() - tp.firstKey) / 1000) + ' 秒';
+  // 停太久才給提示（hint: wrong 的關卡）
+  if (tp.l.hint === 'wrong' && !tp.wrongShown && tp.hintAt && Date.now() - tp.hintAt > 5000) { tp.wrongShown = true; showKeyHint(); }
+  updateStats(true);
+}
+function elapsedMin() {
+  const t0 = tp.firstKey || Date.now();
+  return Math.max((Date.now() - t0) / 60000, 1 / 60);
+}
+function curStats() {
+  const tot = tp.correct + tp.wrong;
+  const acc = tot ? Math.round(tp.correct / tot * 100) : 0;
+  // 英文：5 個字母算 1 個字；中文：1 個國字算 1 個字
+  const chinese = ['word', 'timedWord', 'syllable'].indexOf(tp.l.mode) >= 0;
+  const units = chinese ? tp.chars : tp.chars / 5;
+  const wpm = tp.firstKey ? Math.round(units / elapsedMin() * 10) / 10 : 0;
+  return { acc: acc, wpm: wpm, correct: tp.correct, wrong: tp.wrong, score: tp.score };
+}
+function updateStats(timeOnly) {
+  if (!tp) return;
+  const s = curStats(), l = tp.l;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('tpMain', l.plus && !l.countCorrect ? s.score : s.correct);
+  set('tpWrong', s.wrong);
+  set('tpAcc', s.correct + s.wrong ? s.acc + '%' : '—');
+  set('tpWpm', tp.firstKey && s.correct ? s.wpm : '—');
+  if (timeOnly) return;
+  let pct;
+  if (l.mode === 'timedKey' || (l.mode === 'timedWord' && !l.countCorrect)) pct = s.score / Math.max(1, levelPass(l));
+  else if (l.countCorrect) pct = s.correct / Math.max(1, levelPass(l));
+  else pct = s.correct / l.goal;
+  const g = document.getElementById('tpGoal');
+  if (g) g.style.width = Math.min(100, Math.round(pct * 100)) + '%';
+}
+
+function nextTarget() {
+  const l = tp.l;
+  tp.wrongShown = false;
+  tp.hintAt = Date.now();
+  if (l.mode === 'key' || l.mode === 'timedKey') {
+    const pool = l.mix && Math.random() < 0.3 ? l.mix : l.pool;
+    tp.target = pickRand(pool.split(''), tp.last);
+    tp.last = tp.target;
+    setTarget(tp.target);
+  } else if (l.mode === 'zhuyin') {
+    tp.zy = pickRand(l.pool, tp.last); tp.last = tp.zy;
+    tp.target = KEY_OF_ZHUYIN[tp.zy];
+    setTarget(tp.zy);
+  } else if (l.mode === 'syllable') {
+    tp.item = pickRand(l.items, tp.last); tp.last = tp.item;
+    tp.parts = tp.item[1].split('');
+    if (['ˊ', 'ˇ', 'ˋ', '˙'].indexOf(tp.parts[tp.parts.length - 1]) < 0) tp.parts.push('一聲');
+    tp.sylIdx = 0;
+    tp.target = KEY_OF_ZHUYIN[tp.parts[0]];
+    renderSyllable();
+  } else if (l.mode === 'shift') {
+    tp.word = pickRand(l.items, tp.last); tp.last = tp.word;
+    tp.sylIdx = 0;
+    tp.target = tp.word[0];
+    renderShiftWord();
+  } else {
+    tp.word = pickRand(l.items, tp.last); tp.last = tp.word;
+    setTarget(tp.word);
+    const inp = document.getElementById('tpIn');
+    if (inp) inp.value = '';
+  }
+  if (l.mode !== 'word' && l.mode !== 'timedWord') {
+    if (l.hint === 'always') showKeyHint(); else clearKeyHint();
+  }
+}
+function setTarget(txt) {
+  const el = document.getElementById('tpTarget');
+  if (el) { el.textContent = txt; el.classList.remove('ok', 'bad'); }
+  const ask = document.getElementById('tpAsk');
+  if (ask) ask.textContent = { key: '按下這個鍵', timedKey: '快！按下這個鍵', zhuyin: '這個注音在哪個鍵？', word: '用注音打出這個' + (tp.l.sentence ? '句子（標點也要打）' : '詞'), timedWord: '用注音打出來，打完按 Enter' }[tp.l.mode] || '';
+}
+function renderSyllable() {
+  const el = document.getElementById('tpTarget');
+  el.classList.remove('ok', 'bad');
+  el.innerHTML = '<span class="tp-han">' + escapeHtml(tp.item[0]) + '</span><span class="tp-parts">' +
+    tp.parts.map((p, i) => '<span class="' + (i < tp.sylIdx ? 'done' : (i === tp.sylIdx ? 'cur' : '')) + '">' + escapeHtml(p === '一聲' ? '（一聲）' : p) + '</span>').join('') + '</span>';
+  document.getElementById('tpAsk').textContent = '依序按出這個字的注音和聲調';
+}
+function renderShiftWord() {
+  const el = document.getElementById('tpTarget');
+  el.classList.remove('ok', 'bad');
+  el.innerHTML = '<span class="tp-parts tp-latin">' + tp.word.split('').map((c, i) => '<span class="' + (i < tp.sylIdx ? 'done' : (i === tp.sylIdx ? 'cur' : '')) + '">' + escapeHtml(c) + '</span>').join('') + '</span>';
+  document.getElementById('tpAsk').textContent = '照大小寫打出這個英文單字';
+}
+function keyForTarget() {
+  if (tp.l.mode === 'shift') return tp.target.toLowerCase();
+  return tp.target;
+}
+function showKeyHint() {
+  const k = keyForTarget();
+  document.querySelectorAll('#tpKb .tp-key').forEach(el => el.classList.toggle('target', el.dataset.k === k));
+  const tip = document.getElementById('tpTip');
+  if (!tip) return;
+  let t = '用' + FINGER_NAME[FINGER_OF[k]] + '按「' + (k === ' ' ? '空白鍵' : k.toUpperCase()) + '」';
+  if (tp.l.mode === 'shift' && tp.target !== tp.target.toLowerCase()) t = '大寫！用另一隻手的小指按住 Shift，再' + t;
+  if (tp.l.mode === 'zhuyin' || tp.l.mode === 'syllable') t = '「' + (ZHUYIN_OF[k] === '一聲' ? '一聲' : ZHUYIN_OF[k]) + '」在這裡：' + t;
+  tip.textContent = t + '，按完回到基準鍵。';
+}
+function clearKeyHint() {
+  document.querySelectorAll('#tpKb .tp-key.target').forEach(el => el.classList.remove('target'));
+  const tip = document.getElementById('tpTip');
+  if (tip && tp) tip.textContent = tp.l.mode === 'timedKey' ? '加油！眼睛看螢幕，手指自己找鍵。' : '想一想它在哪裡，按錯了我會告訴你。';
+}
+function flash(ok) {
+  const el = document.getElementById('tpTarget');
+  if (!el) return;
+  el.classList.remove('ok', 'bad');
+  void el.offsetWidth;
+  el.classList.add(ok ? 'ok' : 'bad');
+}
+
+/* ---------- 按鍵（不經過輸入框） ---------- */
+function codeChar(e) {
+  if (/^Key[A-Z]$/.test(e.code)) return e.code.slice(3).toLowerCase();
+  if (/^Digit[0-9]$/.test(e.code)) return e.code.slice(5);
+  if (CODE_CHAR[e.code] !== undefined) return CODE_CHAR[e.code];
+  return null;
+}
+function overlayOpen() {
+  return ['modal', 'drawerOverlay', 'sheetOverlay'].some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); });
+}
+function tpKeydown(e) {
+  if (!tp || !tp.running || tp.n !== viewStep) return;
+  const m = tp.l.mode;
+  if (m === 'word' || m === 'timedWord') return;
+  if (overlayOpen()) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['Shift', 'CapsLock', 'Control', 'Alt', 'Meta', 'Tab', 'Escape'].indexOf(e.key) >= 0) return;
+  let ch;
+  if (m === 'shift') {
+    ch = (e.key && e.key.length === 1) ? e.key : null;
+    if (!ch) { const c = codeChar(e); if (c) ch = e.shiftKey ? c.toUpperCase() : c; }
+  } else {
+    ch = codeChar(e);
+  }
+  if (ch === null) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (e.repeat) return;
+  if (!tp.firstKey) tp.firstKey = Date.now();
+  if (ch === tp.target) {
+    tp.chars += 1;
+    if (m === 'syllable' || m === 'shift') {
+      tp.sylIdx += 1;
+      const total = m === 'syllable' ? tp.parts.length : tp.word.length;
+      if (tp.sylIdx < total) {
+        tp.target = m === 'syllable' ? KEY_OF_ZHUYIN[tp.parts[tp.sylIdx]] : tp.word[tp.sylIdx];
+        if (m === 'syllable') renderSyllable(); else renderShiftWord();
+        tp.wrongShown = false; tp.hintAt = Date.now(); clearKeyHint();
+        updateStats();
+        return;
+      }
+    }
+    tp.correct += 1;
+    tp.score += tp.l.plus || 0;
+    flash(true);
+    updateStats();
+    if (!tp.l.secs && tp.correct >= tp.l.goal) { tpEnd(); return; }
+    setTimeout(() => { if (tp && tp.running) nextTarget(); }, 120);
+  } else {
+    tp.wrong += 1;
+    tp.score = Math.max(0, tp.score - (tp.l.minus || 0));
+    flash(false);
+    if (tp.l.hint === 'wrong' || tp.l.hint === 'always') { tp.wrongShown = true; showKeyHint(); }
+    updateStats();
+  }
+}
+
+/* ---------- 用輸入法打字的關卡 ---------- */
+function normText(s) {
+  return String(s || '').replace(/\s+/g, '').replace(/!/g, '！').replace(/\?/g, '？').replace(/,/g, '，').replace(/\./g, '。');
+}
+function wordInput(e) {
+  if (!tp || !tp.running || e.isComposing) return;
+  if (!tp.firstKey) tp.firstKey = Date.now();
+  // 打得跟題目一模一樣就自動算對，不用等 Enter
+  if (normText(e.target.value) === normText(tp.word)) wordCorrect();
+}
+function wordKeydown(e) {
+  if (!tp || !tp.running) return;
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+  e.preventDefault();
+  if (!tp.firstKey) tp.firstKey = Date.now();
+  const v = e.target.value;
+  if (!normText(v)) return;
+  if (normText(v) === normText(tp.word)) { wordCorrect(); return; }
+  tp.wrong += 1;
+  tp.score = Math.max(0, tp.score - (tp.l.minus || 0));
+  flash(false);
+  const tip = document.getElementById('tpTip');
+  if (tip) tip.textContent = '有一個地方不一樣，對照上面的字再看一次。' + (tp.l.sentence ? '句尾的標點也要打喔！' : '');
+  e.target.select();
+  updateStats();
+}
+function wordCorrect() {
+  tp.correct += 1;
+  tp.chars += normText(tp.word).replace(/[，。！？、]/g, '').length;
+  tp.score += tp.l.plus || 0;
+  flash(true);
+  const tip = document.getElementById('tpTip');
+  if (tip) tip.textContent = ['答對了！', '好棒！', '洋蔥又長大一點了！', '繼續加油！'][tp.correct % 4];
+  updateStats();
+  if (!tp.l.secs && tp.correct >= tp.l.goal) { tpEnd(); return; }
+  nextTarget();
+}
+
+/* ---------- 一回合結束 ---------- */
+function tpEnd() {
+  if (!tp) return;
+  const l = tp.l, n = tp.n;
+  tpStop();
+  const s = curStats();
+  const res = { acc: s.acc, wpm: s.wpm, correct: s.correct, wrong: s.wrong, score: s.score, at: new Date().toISOString().slice(0, 16).replace('T', ' ') };
+  let passed;
+  if (l.mode === 'timedKey' || (l.mode === 'timedWord' && !l.countCorrect)) passed = s.score >= levelPass(l);
+  else if (l.countCorrect) passed = s.correct >= levelPass(l);
+  else {
+    passed = s.correct >= l.goal && s.acc >= l.minAcc;
+    if (l.wpmKey) passed = passed && s.wpm >= (Number(config[l.wpmKey]) || 0);
+  }
+  res.passed = passed;
+  const old = tpResultOf(n);
+  const rec = old ? Object.assign({}, old) : { tries: 0 };
+  rec.tries = (rec.tries || 0) + 1;
+  rec.last = res;
+  rec.passed = !!(rec.passed || passed);
+  if (!rec.best || better(l, res, rec.best)) rec.best = res;
+  state.typing['L' + n] = rec;
+  const inp = document.getElementById('tpIn');
+  if (inp) inp.disabled = true;
+  const btn = document.getElementById('tpStartBtn');
+  if (btn) { btn.disabled = false; btn.textContent = '🔁 再挑戰一次'; }
+  const best = document.getElementById('tpBest');
+  if (best) best.textContent = bestText(n);
+  const tip = document.getElementById('tpTip');
+  if (tip) tip.textContent = passed ? '🎉 過關了！按下面的按鈕前往下一關。' : '差一點點！' + whyNot(l, s) + '再挑戰一次吧。';
+  clearKeyHintOnly();
+  if (passed) showToast('🎉 第 ' + n + ' 關過關！' + resultLine(l, res), 'success');
+  else showToast('這次的成績：' + resultLine(l, res), '');
+  scheduleAutosave();
+}
+function clearKeyHintOnly() { document.querySelectorAll('#tpKb .tp-key.target').forEach(el => el.classList.remove('target')); }
+function whyNot(l, s) {
+  if (l.mode === 'timedKey' || (l.mode === 'timedWord' && !l.countCorrect)) return '要 ' + levelPass(l) + ' 分，這次 ' + s.score + ' 分。';
+  if (l.countCorrect) return '要打對 ' + levelPass(l) + ' 個，這次 ' + s.correct + ' 個。';
+  if (s.acc < l.minAcc) return '正確率要 ' + l.minAcc + '%，這次 ' + s.acc + '%，慢慢來比較準。';
+  if (l.wpmKey) return '每分鐘要 ' + (Number(config[l.wpmKey]) || 0) + ' 個字，這次 ' + s.wpm + ' 個。';
+  return '';
+}
+function better(l, a, b) {
+  if (l.mode === 'timedKey' || (l.mode === 'timedWord' && !l.countCorrect)) return a.score > b.score;
+  if (l.countCorrect) return a.correct > b.correct;
+  if (a.passed !== b.passed) return a.passed;
+  if (a.acc !== b.acc) return a.acc > b.acc;
+  return (a.wpm || 0) > (b.wpm || 0);
+}
+
+function finishLevel(n) {
+  tpStop();
+  const r = tpResultOf(n);
+  if (!r || !r.passed) { showToast('先通過這一關的挑戰喔！（' + passText(LEVELS[n]) + '）', 'error'); return; }
+  saveStepAndGo(n + 1);
+}
+
+/* ---------- 第 12 關：獎狀 ---------- */
+function renderCert() {
+  const t = state.typing || {};
+  const s = currentStudent;
+  const passedAll = LEVELS.slice(1).every(l => t['L' + l.n] && t['L' + l.n].passed);
+  document.getElementById('certBox').innerHTML =
+    '<div class="cert">' +
+      '<div class="cert-top">車城國小｜洋蔥寶寶打字王</div>' +
+      '<div class="cert-onion" aria-hidden="true">' + ONION_SVG + '</div>' +
+      '<div class="cert-title">獎　狀</div>' +
+      '<div class="cert-name">' + escapeHtml(s.name) + '</div>' +
+      '<div class="cert-text">' + (passedAll ? '完成「基礎・洋蔥發芽」「進階・洋蔥長大」「挑戰・洋蔥收成」三階 11 關打字闖關，榮獲' : '正在挑戰洋蔥寶寶打字闖關，目前完成 ' + LEVELS.slice(1).filter(l => t['L' + l.n] && t['L' + l.n].passed).length + ' 關，努力爭取') + '</div>' +
+      '<div class="cert-award">車城打字王</div>' +
+      '<div class="cert-scores">' +
+        [4, 7, 9, 11].map(n => '<div><span>第' + n + '關</span><b>' + escapeHtml(t['L' + n] ? resultLine(LEVELS[n], t['L' + n].best) : '—') + '</b></div>').join('') +
+      '</div>' +
+      '<div class="cert-foot">落山風資訊科技島・海口　' + new Date().toLocaleDateString('zh-TW') + '</div>' +
+    '</div>';
+}
+
+/* ---------- 教師主控台顯示 ---------- */
+function lvCell(t, n) {
+  const r = t['L' + n];
+  if (!r) return '—';
+  return (r.passed ? '✅ ' : '') + escapeHtml(resultLine(LEVELS[n], r.best || r.last));
+}
+function typingSummaryHtml(t) {
+  const rows = LEVELS.slice(1).filter(l => t['L' + l.n]);
+  if (!rows.length) return '<span class="muted">—</span>';
+  return '<div class="pre">' + rows.map(l => {
+    const r = t['L' + l.n];
+    return '第' + l.n + '關 ' + escapeHtml(l.name) + '：' + (r.passed ? '✅ ' : '⏳ ') + escapeHtml(resultLine(l, r.best || r.last)) + '（試 ' + (r.tries || 1) + ' 次）';
+  }).join('<br>') + '</div>';
+}
+
+const ONION_SVG = '<svg viewBox="0 0 96 110" width="100%" height="100%"><path d="M48 6 C44 18 40 24 46 32" stroke="#2F7D3B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 8 C58 16 60 24 52 32" stroke="#4CA35A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M48 30 C20 36 8 62 18 84 C26 100 70 100 78 84 C88 62 76 36 48 30 Z" fill="#B65A9E"/><path d="M48 32 C36 46 34 72 40 96" stroke="#9A4585" stroke-width="2" fill="none"/><path d="M48 32 C60 46 62 72 56 96" stroke="#9A4585" stroke-width="2" fill="none"/><circle cx="36" cy="64" r="5" fill="#2A2230"/><circle cx="60" cy="64" r="5" fill="#2A2230"/><circle cx="37.5" cy="62.5" r="1.6" fill="#fff"/><circle cx="61.5" cy="62.5" r="1.6" fill="#fff"/><path d="M42 76 Q48 82 54 76" stroke="#2A2230" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="28" cy="74" r="4" fill="#F2A7C3"/><circle cx="68" cy="74" r="4" fill="#F2A7C3"/></svg>';
+
+UNIT.passportWord = '打字護照';
+
+/* ===================================================================
+ * 車城國小闖關系統｜共用框架 core.js（v1）
+ * 每個單元先定義 UNIT 物件與各關的函式，再載入本檔。
+ * 需要的 UNIT 欄位：TOTAL_STEPS、STAGES、TEXT_FIELDS、SELECT_FIELDS、RADIO_FIELDS、
+ *   CHECK_FIELDS、STATE_KEYS、REFLECT_QS、ANSWER_FIELDS、TABLE_COLS、storagePrefix、
+ *   doneBadge、doneTitle；可選 hooks：applyConfig()、renderStage(n)、afterFill()、
+ *   collectExtra(f)、backupExtra(d)、restoreExtra(d)、doneSummary(s)、init()、
+ *   checkBeforeReflect()（回傳 false 代表擋下）、autosaveScopes（CSS 選擇器）
+ * =================================================================== */
+const TOTAL_STEPS = UNIT.TOTAL_STEPS;
+const XP_PER_STEP = 100;
+const DEMO = !DEFAULT_GAS_URL && /[?&]demo=1/.test(location.search);
+
+let currentStudent = null;
+let viewStep = 1;
+let teacherPwd = '';
+let allStudents = [];
+let teacherViewMode = 'table';
+const state = {};
+UNIT.STATE_KEYS.forEach(k => state[k] = {});
+
+/* ===================== 工具 ===================== */
+const $ = id => document.getElementById(id);
+function escapeHtml(v) {
+  return (v === null || v === undefined ? '' : String(v))
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function safeUrl(u) { const s = (u || '').toString().trim(); return /^https?:\/\//i.test(s) ? s : ''; }
+function countChars(s) { return (s || '').replace(/\s/g, '').length; }
+function xpForStep(step) { return Math.min(step - 1, TOTAL_STEPS) * XP_PER_STEP; }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function parseObj(json) { try { const o = JSON.parse(json || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; } }
+function ytId(u) { const m = /(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/.exec(String(u || '')); return m ? m[1] : ''; }
+function fmtSec(s) { s = Number(s) || 0; return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function radioValue(name) { const r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+
+function showToast(msg, type) {
+  const t = document.createElement('div');
+  t.className = 'toast ' + (type || '');
+  t.textContent = msg;
+  const box = $('toastBox');
+  while (box.children.length >= 2) box.removeChild(box.firstChild);
+  box.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+function showConnectionError() { $('errBanner').classList.remove('hidden'); }
+function hideConnectionError() { $('errBanner').classList.add('hidden'); }
+
+/* ===================== 朗讀（Web Speech Synthesis） ===================== */
+function speak(text) {
+  if (!('speechSynthesis' in window)) { showToast('這個瀏覽器不能朗讀，請改用 Chrome', 'error'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text || '').replace(/[🔊📋✅❌⭐🧅💌🗺️]/g, ''));
+  u.lang = 'zh-TW'; u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+function sayBtn(text) { return '<button type="button" class="say-btn" aria-label="朗讀" onclick="speak(this.dataset.say)" data-say="' + escapeHtml(text) + '">🔊</button>'; }
+
+/* ===================== 智慧路由 ===================== */
+function gasReady() { return DEMO || /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(DEFAULT_GAS_URL); }
+
+function callGAS_JSONP(params, callback) {
+  if (DEMO) { setTimeout(() => callback(null, demoRoute(params)), 300); return; }
+  if (!gasReady()) { callback(new Error('尚未設定 GAS 網址')); return; }
+  const cbName = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+  const script = document.createElement('script');
+  let done = false;
+  const cleanup = () => { delete window[cbName]; if (script.parentNode) script.parentNode.removeChild(script); };
+  const timer = setTimeout(() => { if (!done) { done = true; cleanup(); callback(new Error('連線逾時')); } }, 20000);
+  window[cbName] = function (data) { if (done) return; done = true; clearTimeout(timer); cleanup(); hideConnectionError(); callback(null, data); };
+  script.onerror = function () { if (done) return; done = true; clearTimeout(timer); cleanup(); callback(new Error('JSONP 連線失敗')); };
+  const qs = Object.entries(Object.assign({}, params, { callback: cbName })).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  script.src = DEFAULT_GAS_URL + '?' + qs;
+  document.head.appendChild(script);
+}
+
+async function callGAS_POST(data) {
+  if (DEMO) return demoRoute(JSON.parse(JSON.stringify(data)));
+  if (!gasReady()) throw new Error('尚未設定 GAS 網址');
+  try {
+    const res = await fetch(DEFAULT_GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data), redirect: 'follow' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    hideConnectionError();
+    return json;
+  } catch (err) {
+    showConnectionError();
+    throw new Error('POST 連線失敗，請確認網路或稍後再試');
+  }
+}
+
+/* 預覽模式（網址加 ?demo=1，且尚未設定 GAS）：資料只存在這個分頁，教師密碼 demo */
+const demoDb = {};
+function demoRoute(p) {
+  const now = new Date().toISOString().replace('T', ' ').slice(0, 19);
+  if (p.action === 'getConfig') return { ok: true, config: {} };
+  if (p.action === 'login') {
+    const sn = Number(p.seat), a = p.cls + '-' + (sn < 10 ? '0' + sn : String(sn));
+    if (!demoDb[a]) demoDb[a] = { account: a, name: p.cls.charAt(0) + '年' + Number(p.cls.slice(1)) + '班 ' + sn + '號', step: 1, xp: 0, completed: false, createdAt: now, updatedAt: now };
+    return { ok: true, student: Object.assign({}, demoDb[a]) };
+  }
+  if (p.action === 'saveProgress') {
+    const s = demoDb[p.account];
+    if (!s) return { ok: false, error: '找不到這個帳號' };
+    s.step = Math.min(TOTAL_STEPS + 1, Math.max(s.step, Number(p.step) || 1));
+    s.xp = Math.max(s.xp, Number(p.xp) || 0);
+    s.completed = s.step > TOTAL_STEPS;
+    Object.assign(s, p.fields || {});
+    s.updatedAt = now;
+    return { ok: true, student: Object.assign({}, s) };
+  }
+  if (p.action === 'getStudents') return p.pwd === 'demo' ? { ok: true, data: Object.values(demoDb).map(s => Object.assign({}, s)) } : { ok: false, error: '教師密碼錯誤（預覽模式密碼：demo）' };
+  if (p.action === 'resetStudent') { const s = demoDb[p.account]; Object.keys(s).forEach(k => { if (['account', 'name', 'createdAt'].indexOf(k) < 0) delete s[k]; }); Object.assign(s, { step: 1, xp: 0, completed: false, updatedAt: now }); return { ok: true, student: s }; }
+  return { ok: false, error: '未知的動作' };
+}
+
+/* ===================== Modal / Sheet / Drawer ===================== */
+function openModal(opts) {
+  $('modalTitle').textContent = opts.title || '';
+  $('modalBody').innerHTML = opts.html || '';
+  $('modalBox').classList.toggle('modal-wide', !!opts.wide);
+  const act = $('modalActions');
+  act.innerHTML = '';
+  (opts.actions || [{ label: '關閉', cls: 'btn-ghost' }]).forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'btn ' + (a.cls || 'btn-ghost');
+    b.textContent = a.label;
+    b.onclick = () => { if (a.onClick) a.onClick(); if (!a.keepOpen) closeModal(); };
+    act.appendChild(b);
+  });
+  $('modal').classList.remove('hidden');
+}
+function closeModal() { $('modal').classList.add('hidden'); }
+function openSheet() { renderReflectForm(); $('sheetOverlay').classList.remove('hidden'); requestAnimationFrame(() => $('sheet').classList.add('open')); }
+function closeSheet() { $('sheet').classList.remove('open'); $('sheetOverlay').classList.add('hidden'); if (currentStudent) renderReflectPreview(); }
+function openTips() { if (!$('tipsSheet')) return; $('tipsOverlay').classList.remove('hidden'); requestAnimationFrame(() => $('tipsSheet').classList.add('open')); }
+function closeTips() { if (!$('tipsSheet')) return; $('tipsSheet').classList.remove('open'); $('tipsOverlay').classList.add('hidden'); }
+function openDrawer() { renderDrawer(); $('drawerOverlay').classList.remove('hidden'); $('drawer').classList.add('open'); }
+function closeDrawer() { $('drawer').classList.remove('open'); $('drawerOverlay').classList.add('hidden'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeSheet(); closeTips(); closeDrawer(); closeKebab(); } });
+
+/* ===================== 版本 / 環境 ===================== */
+function renderVersion() {
+  $('versionBadge').textContent = APP_VERSION;
+  $('footerVersion').textContent = APP_VERSION;
+  const b = $('envBanner');
+  if (DEMO) { b.className = 'env-banner dev'; b.textContent = '🧪 預覽模式：資料只存在這個分頁，重新整理就會清空（教師密碼：demo）（' + APP_VERSION + '）'; }
+  else if (!gasReady()) { b.className = 'env-banner dev'; b.textContent = '🛠️ 尚未設定 GAS 網址：請在 index.html 的 DEFAULT_GAS_URL 貼上 Web App 部署網址（' + APP_VERSION + '）'; }
+  else if (/github\.io$/.test(location.hostname)) { b.className = 'env-banner'; b.textContent = '✅ 目前運行於 GitHub Pages 正式環境（' + APP_VERSION + '）'; }
+  else { b.className = 'env-banner dev'; b.textContent = '🧪 目前為本機／預覽環境（' + APP_VERSION + '）'; }
+}
+function openChangelog() {
+  const html = CHANGELOG.map((c, i) =>
+    '<div class="field-block"><div class="row-wrap"><b>' + escapeHtml(c.version) + '</b><span class="small muted">' + escapeHtml(c.date) + '</span>' +
+    (i === 0 ? '<span class="tag tag-red">最新</span>' : '') + '</div><div class="small mt-1">' + escapeHtml(c.desc) + '</div></div>').join('');
+  openModal({ title: '📜 更新紀錄', html: html });
+}
+
+/* ===================== 設定 ===================== */
+function loadConfig() {
+  callGAS_JSONP({ action: 'getConfig' }, (err, res) => {
+    if (err || !res || !res.ok) { if (gasReady() && !DEMO) showConnectionError(); applyConfig(); return; }
+    Object.keys(res.config || {}).forEach(k => { if (res.config[k] !== '' && res.config[k] !== undefined) config[k] = res.config[k]; });
+    applyConfig();
+  });
+}
+function applyConfig() {
+  config.minReflectChars = Number(config.minReflectChars) || 20;
+  document.querySelectorAll('.minReflect').forEach(el => el.textContent = config.minReflectChars);
+  document.querySelectorAll('[data-cfg-text]').forEach(el => el.textContent = config[el.dataset.cfgText] || '');
+  document.querySelectorAll('[data-cfg-href]').forEach(a => a.href = safeUrl(config[a.dataset.cfgHref]) || '#');
+  if (UNIT.applyConfig) UNIT.applyConfig();
+}
+function renderVideo(boxId, rangeId) {
+  const id = ytId(config.videoUrl);
+  const st = Number(config.videoStart) || 0, en = Number(config.videoEnd) || 0;
+  if ($(rangeId)) $(rangeId).textContent = id && (st || en) ? '（從 ' + fmtSec(st) + ' 看到 ' + (en ? fmtSec(en) : '結束') + '）' : '';
+  if (!$(boxId)) return;
+  if (!id) { $(boxId).innerHTML = '<div class="scene small">🎬 老師還沒有設定影片，請先往下做。</div>'; return; }
+  const q = 'rel=0' + (st ? '&start=' + st : '') + (en ? '&end=' + en : '');
+  $(boxId).innerHTML = '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?' + q + '" title="' + escapeHtml(config.videoTitle || '影片') + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' +
+    '<a class="btn btn-dark btn-sm mt-2" href="https://www.youtube.com/watch?v=' + id + (st ? '&t=' + st + 's' : '') + '" target="_blank" rel="noopener">▶️ 在 YouTube 開啟影片</a>';
+}
+
+/* ===================== 登入 ===================== */
+function doLogin() {
+  const cls = $('loginClass').value.trim();
+  const seat = $('loginSeat').value.trim();
+  const err = $('loginErr');
+  err.classList.add('hidden');
+  if (!/^[1-6][0-9]{2}$/.test(cls)) { err.textContent = '班級請填三個數字，例如 401（四年一班）'; err.classList.remove('hidden'); return; }
+  const n = Number(seat);
+  if (!(n >= 1 && n <= 40 && Math.floor(n) === n)) { err.textContent = '座號請填 1～40'; err.classList.remove('hidden'); return; }
+  $('loginBtn').disabled = true;
+  $('loginSkel').classList.remove('hidden');
+  callGAS_JSONP({ action: 'login', cls: cls, seat: String(n) }, (e, res) => {
+    $('loginBtn').disabled = false;
+    $('loginSkel').classList.add('hidden');
+    if (e) { showConnectionError(); err.textContent = '⚠️ 系統暫時無法連線，請確認網路後重新整理頁面。'; err.classList.remove('hidden'); return; }
+    if (!res.ok) { err.textContent = res.error || '登入失敗'; err.classList.remove('hidden'); return; }
+    lsSet(UNIT.storagePrefix + 'last_class', cls);
+    enterQuest(res.student);
+    showToast('歡迎 ' + res.student.name + '！', 'success');
+  });
+}
+function logout() {
+  currentStudent = null;
+  $('viewQuest').classList.add('hidden');
+  $('viewLogin').classList.remove('hidden');
+  $('hamburgerBtn').classList.add('hidden');
+  $('userChip').classList.add('hidden');
+  UNIT.TEXT_FIELDS.forEach(k => { if ($(k)) $(k).value = ''; });
+  UNIT.SELECT_FIELDS.forEach(k => { if ($(k)) $(k).value = ''; });
+  UNIT.CHECK_FIELDS.forEach(k => { if ($(k)) $(k).checked = false; });
+  document.querySelectorAll('.chk').forEach(c => c.checked = false);
+  UNIT.RADIO_FIELDS.forEach(n => document.querySelectorAll('input[name="' + n + '"]').forEach(r => r.checked = false));
+  $('reflectForm').innerHTML = '';
+  UNIT.STATE_KEYS.forEach(k => state[k] = {});
+  stopVoice();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  window.scrollTo(0, 0);
+}
+function enterQuest(student) {
+  currentStudent = student;
+  fillFieldsFromStudent();
+  $('viewLogin').classList.add('hidden');
+  $('viewTeacher').classList.add('hidden');
+  $('viewQuest').classList.remove('hidden');
+  $('hamburgerBtn').classList.remove('hidden');
+  $('userChip').classList.remove('hidden');
+  goStage(Math.min(student.step, TOTAL_STEPS + 1));
+}
+function fillFieldsFromStudent() {
+  const s = currentStudent;
+  UNIT.TEXT_FIELDS.forEach(k => { if ($(k)) $(k).value = s[k] || ''; });
+  UNIT.SELECT_FIELDS.forEach(k => { if ($(k)) $(k).value = s[k] || ''; });
+  UNIT.CHECK_FIELDS.forEach(k => { if ($(k)) $(k).checked = s[k] === '1'; });
+  UNIT.RADIO_FIELDS.forEach(n => document.querySelectorAll('input[name="' + n + '"]').forEach(r => r.checked = (r.value === s[n])));
+  for (let n = 1; n <= TOTAL_STEPS; n++) if (s.step > n) document.querySelectorAll('.chk-' + n).forEach(c => c.checked = true);
+  UNIT.STATE_KEYS.forEach(k => state[k] = parseObj(s[k]));
+  mergeLocalDraft();
+  (UNIT.COUNTERS || []).forEach(a => updateCounter(a[0], a[1], a[2]));
+  if (UNIT.afterFill) UNIT.afterFill();
+}
+function collectCurrentFields() {
+  const f = {};
+  UNIT.TEXT_FIELDS.forEach(k => { if ($(k)) f[k] = $(k).value; });
+  UNIT.SELECT_FIELDS.forEach(k => { if ($(k)) f[k] = $(k).value; });
+  UNIT.CHECK_FIELDS.forEach(k => { if ($(k)) f[k] = $(k).checked ? '1' : ''; });
+  UNIT.RADIO_FIELDS.forEach(n => f[n] = radioValue(n));
+  if (UNIT.collectExtra) UNIT.collectExtra(f);
+  UNIT.STATE_KEYS.forEach(k => f[k] = JSON.stringify(state[k]));
+  UNIT.REFLECT_QS.forEach(r => { const el = $('in_' + r.key); f[r.key] = el ? el.value : (currentStudent[r.key] || ''); });
+  return f;
+}
+
+/* ===================== 護照 / 導覽 ===================== */
+function renderPassport() {
+  const s = currentStudent;
+  const pct = Math.min(100, Math.round((s.xp || 0) / (TOTAL_STEPS * XP_PER_STEP) * 100));
+  $('passportName').textContent = '🪪 ' + s.name + ' 的' + (UNIT.passportWord || '學習護照');
+  $('passportInfo').textContent = s.account + '｜' + (s.completed ? '已完成全部關卡 🎉' : '目前在第 ' + Math.min(s.step, TOTAL_STEPS) + ' 關');
+  $('xpTag').textContent = '⭐ ' + (s.xp || 0) + ' XP';
+  $('xpFill').style.width = pct + '%';
+  $('userChip').textContent = (UNIT.chipIcon || '🧅') + ' ' + s.name + '｜' + (s.xp || 0) + ' XP';
+}
+function stageState(n) {
+  if (n === viewStep) return 'active';
+  if (n < currentStudent.step) return 'done';
+  if (n === currentStudent.step) return '';
+  return 'locked';
+}
+function renderStepper() {
+  $('stepper').innerHTML = UNIT.STAGES.map(st => {
+    const state_ = stageState(st.n);
+    return '<button class="step-pill ' + state_ + '" onclick="goStage(' + st.n + ')"' + (state_ === 'locked' ? ' aria-disabled="true"' : '') + '>' +
+      '<span class="num">' + (st.n < currentStudent.step ? '✅' : st.icon) + ' 第' + st.n + '關</span>' + escapeHtml(st.title) + '</button>';
+  }).join('');
+}
+function renderDrawer() {
+  if (!currentStudent) { $('drawerList').innerHTML = ''; return; }
+  let html = UNIT.STAGES.map(st => {
+    const state_ = stageState(st.n);
+    return '<button class="drawer-item ' + state_ + '" onclick="closeDrawer();goStage(' + st.n + ')">' +
+      (st.n < currentStudent.step ? '✅' : (state_ === 'locked' ? '🔒' : st.icon)) + ' 第' + st.n + '關｜' + escapeHtml(st.title) + '</button>';
+  }).join('');
+  if (currentStudent.completed) html += '<button class="drawer-item ' + (viewStep === TOTAL_STEPS + 1 ? 'active' : '') + '" onclick="closeDrawer();goStage(' + (TOTAL_STEPS + 1) + ')">' + UNIT.doneBadge + ' 完成畫面</button>';
+  $('drawerList').innerHTML = html;
+}
+function goStage(n) {
+  if (!currentStudent) return;
+  if (n > currentStudent.step) { showToast('🔒 先完成前面的關卡喔！', 'error'); return; }
+  viewStep = n;
+  document.querySelectorAll('.stage').forEach(el => el.classList.add('hidden'));
+  $('stage-' + n).classList.remove('hidden');
+  if (UNIT.renderStage) UNIT.renderStage(n);
+  if (n === TOTAL_STEPS) renderReflectPreview();
+  if (n === TOTAL_STEPS + 1) $('doneSummary').textContent = UNIT.doneSummary ? UNIT.doneSummary(currentStudent) : '';
+  renderPassport();
+  renderStepper();
+  attachVoiceAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===================== 存檔 ===================== */
+let saving = false, saveAgain = false;
+async function saveDraft(silent) {
+  if (!currentStudent) return;
+  backupLocal();
+  if (saving) { saveAgain = true; return; }
+  saving = true;
+  setSaveStatus('⏳ 存檔中…', '');
+  try {
+    const res = await callGAS_POST({ action: 'saveProgress', account: currentStudent.account, step: currentStudent.step, xp: currentStudent.xp, fields: collectCurrentFields() });
+    if (!res.ok) { setSaveStatus('⚠️ 存檔失敗', 'tag-red'); if (!silent) showToast(res.error || '存檔失敗', 'error'); return; }
+    currentStudent = res.student;
+    setSaveStatus('☁️ 已存檔 ' + new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }), 'tag-green');
+    if (!silent) showToast('💾 已存檔', 'success');
+  } catch (e) {
+    setSaveStatus('⚠️ 網路不穩，已先存在這台電腦', 'tag-red');
+    if (!silent) showToast('⚠️ 存檔失敗，內容已先暫存在這台電腦', 'error');
+  } finally {
+    saving = false;
+    if (saveAgain) { saveAgain = false; saveDraft(true); }
+  }
+}
+async function saveStepAndGo(nextStep) {
+  const isNew = nextStep > currentStudent.step;
+  const payload = { action: 'saveProgress', account: currentStudent.account, step: Math.max(currentStudent.step, nextStep), xp: Math.max(currentStudent.xp || 0, xpForStep(nextStep)), fields: collectCurrentFields() };
+  const btns = document.querySelectorAll('.stage:not(.hidden) .btn-primary, #reflectSubmitBtn');
+  btns.forEach(b => b.disabled = true);
+  try {
+    const res = await callGAS_POST(payload);
+    if (!res.ok) { showToast(res.error || '存檔失敗', 'error'); return false; }
+    currentStudent = res.student;
+    if (isNew) showToast('🎉 過關！+' + XP_PER_STEP + ' XP', 'xp');
+    goStage(Math.min(nextStep, TOTAL_STEPS + 1));
+    return true;
+  } catch (e) {
+    showToast('⚠️ 存檔失敗，請稍後再試', 'error');
+    return false;
+  } finally { btns.forEach(b => b.disabled = false); }
+}
+function updateCounter(inputId, counterId, min) {
+  const c = $(counterId);
+  if (!c || !$(inputId)) return;
+  const n = countChars($(inputId).value);
+  c.textContent = n + ' / 至少 ' + min + ' 字' + (n >= min ? ' ✅' : '');
+  c.classList.toggle('ok', n >= min);
+}
+function needChars(id, min, label) {
+  const n = countChars($(id).value);
+  if (n < min) { showToast(label + '還差 ' + (min - n) + ' 字喔！', 'error'); $(id).focus(); return false; }
+  return true;
+}
+function allChecked(n) { return [...document.querySelectorAll('.chk-' + n)].every(c => c.checked); }
+function fallbackCopy(text, ok) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); ok(); } catch (e) { showToast('請手動選取文字複製', 'error'); }
+  ta.remove();
+}
+function copyText(text, okMsg) {
+  const ok = () => showToast(okMsg || '📋 已複製', 'success');
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok).catch(() => fallbackCopy(text, ok));
+  else fallbackCopy(text, ok);
+}
+function renderChips(boxId, list, okMsg) {
+  $(boxId).innerHTML = list.map((t, i) => '<button class="chip" data-i="' + i + '">📋 ' + escapeHtml(t) + '</button>').join('');
+  $(boxId).querySelectorAll('.chip').forEach(b => b.onclick = () => copyText(list[Number(b.dataset.i)], okMsg));
+}
+
+/* ===================== 選擇題共用 ===================== */
+/* items: [{id, q, opts, ans, exp, svg?}]；stateKey：state 裡的物件名 */
+function renderMCQ(boxId, items, stateKey, rerender) {
+  const a = state[stateKey];
+  $(boxId).innerHTML = items.map(it => {
+    const v = a[it.id], done = v === it.ans, touched = v !== undefined;
+    return '<details class="acc' + (done ? ' ok' : (touched ? ' ng' : '')) + '" open><summary>' + (done ? '✅' : (touched ? '✏️' : '⬜')) + ' ' + escapeHtml(it.q) + ' ' + (UNIT.readAloud ? sayBtn(it.q + '。' + it.opts.map((o, i) => '選項' + (i + 1) + '，' + o).join('。')) : '') + '</summary><div class="acc-body">' +
+      (it.svg ? '<div class="center">' + it.svg + '</div>' : '') +
+      it.opts.map((o, i) => '<label class="opt"><input type="radio" name="' + stateKey + '_' + it.id + '" value="' + i + '"' + (v === i ? ' checked' : '') + ' onchange="pickMCQ(\'' + stateKey + '\',\'' + it.id + '\',' + i + ',\'' + rerender + '\')"> ' + escapeHtml(o) + '</label>').join('') +
+      (touched ? '<div class="feedback ' + (done ? 'ok' : 'ng') + '">' + (done ? '✅ 答對了！' + escapeHtml(it.exp) : '❌ 再想想看！') + '</div>' : '') +
+      '</div></details>';
+  }).join('');
+}
+function pickMCQ(stateKey, id, i, rerender) { state[stateKey][id] = i; window[rerender](); scheduleAutosave(); }
+function mcqWrong(items, stateKey) { return items.filter(it => state[stateKey][it.id] !== it.ans).length; }
+function mcqScore(s, items, key) { const a = parseObj(s[key]); return items.filter(it => a[it.id] === it.ans).length; }
+
+/* ===================== 心得（Bottom Sheet） ===================== */
+function renderReflectPreview() {
+  if (!currentStudent || !$('reflectPreview')) return;
+  $('reflectPreview').innerHTML = UNIT.REFLECT_QS.map((r, i) => {
+    const el = $('in_' + r.key);
+    const v = el ? el.value : (currentStudent[r.key] || '');
+    const n = countChars(v), ok = n >= config.minReflectChars;
+    return '<div class="card card-tight"><div class="row between"><b>' + (i + 1) + '. ' + escapeHtml(r.q) + '</b><span class="tag ' + (ok ? 'tag-green' : 'tag-red') + '">' + (ok ? '✅ ' : '') + n + ' 字</span></div>' +
+      (v ? '<div class="small muted mt-1 clamp-2">' + escapeHtml(v) + '</div>' : '<div class="small muted mt-1">尚未填寫</div>') + '</div>';
+  }).join('');
+}
+function renderReflectForm() {
+  if ($('in_' + UNIT.REFLECT_QS[0].key) || !currentStudent) return;
+  $('reflectForm').innerHTML = UNIT.REFLECT_QS.map((r, i) =>
+    '<div><label class="label" for="in_' + r.key + '">' + (i + 1) + '. ' + escapeHtml(r.q) + ' ' + (UNIT.readAloud ? sayBtn(r.q) : '') + '</label>' +
+    '<textarea class="textarea" data-voice="1" id="in_' + r.key + '" placeholder="' + escapeHtml(r.ph) + '" oninput="updateCounter(\'in_' + r.key + '\',\'cnt_' + r.key + '\',config.minReflectChars)">' +
+    escapeHtml(currentStudent[r.key] || '') + '</textarea><div class="counter" id="cnt_' + r.key + '"></div></div>').join('');
+  UNIT.REFLECT_QS.forEach(r => updateCounter('in_' + r.key, 'cnt_' + r.key, config.minReflectChars));
+  attachVoiceAll();
+}
+async function submitReflections() {
+  if (UNIT.checkBeforeReflect && UNIT.checkBeforeReflect() === false) { closeSheet(); return; }
+  for (let i = 0; i < UNIT.REFLECT_QS.length; i++) {
+    const r = UNIT.REFLECT_QS[i], n = countChars($('in_' + r.key).value);
+    if (n < config.minReflectChars) { showToast('第 ' + (i + 1) + ' 題還差 ' + (config.minReflectChars - n) + ' 字喔！', 'error'); $('in_' + r.key).focus(); return; }
+  }
+  const wasDone = currentStudent.completed;
+  const ok = await saveStepAndGo(TOTAL_STEPS + 1);
+  if (!ok) return;
+  closeSheet();
+  if (!wasDone) {
+    openModal({
+      title: '🏆 闖關成功！',
+      html: '<div class="center"><div class="badge-big">' + UNIT.doneBadge + '</div><p class="mt-2"><b>' + escapeHtml(currentStudent.name) + '</b> 獲得徽章</p><div class="card-title mt-1">' + escapeHtml(UNIT.doneTitle) + '</div><p class="small muted mt-2">總經驗值 ' + currentStudent.xp + ' XP！</p></div>',
+      actions: [{ label: '太棒了！', cls: 'btn-primary' }]
+    });
+  } else showToast('✏️ 心得已更新', 'success');
+}
+
+/* ===================== 自動存檔 / 本機備份 ===================== */
+let autosaveTimer = null;
+function scheduleAutosave() {
+  if (!currentStudent) return;
+  backupLocal();
+  setSaveStatus('✏️ 編輯中…', '');
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(() => saveDraft(true), 2500);
+}
+function setSaveStatus(text, cls) { const el = $('saveStatus'); el.textContent = text; el.className = 'tag ' + (cls || ''); }
+function draftKey() { return currentStudent ? UNIT.storagePrefix + 'draft_' + currentStudent.account : ''; }
+function backupLocal() {
+  if (!currentStudent) return;
+  const d = { t: Date.now() };
+  UNIT.TEXT_FIELDS.forEach(k => { if ($(k)) d[k] = $(k).value; });
+  UNIT.REFLECT_QS.forEach(r => { const el = $('in_' + r.key); if (el) d[r.key] = el.value; });
+  if (UNIT.backupExtra) UNIT.backupExtra(d);
+  lsSet(draftKey(), JSON.stringify(d));
+}
+function mergeLocalDraft() {
+  let d = null;
+  try { d = JSON.parse(lsGet(draftKey()) || 'null'); } catch (e) {}
+  if (!d) return;
+  let restored = 0;
+  UNIT.TEXT_FIELDS.forEach(k => { if ($(k) && d[k] && countChars(d[k]) > countChars($(k).value)) { $(k).value = d[k]; restored++; } });
+  UNIT.REFLECT_QS.forEach(r => { if (d[r.key] && countChars(d[r.key]) > countChars(currentStudent[r.key])) { currentStudent[r.key] = d[r.key]; restored++; } });
+  if (UNIT.restoreExtra) restored += UNIT.restoreExtra(d) || 0;
+  if (restored) { showToast('💡 已找回這台電腦上還沒上傳的內容', 'success'); setTimeout(() => saveDraft(true), 800); }
+}
+document.addEventListener('input', e => {
+  if (!currentStudent) return;
+  if (e.target.closest && e.target.closest((UNIT.autosaveScopes || '.stage') + ', #sheet')) scheduleAutosave();
+});
+document.addEventListener('change', e => {
+  if (!currentStudent) return;
+  const t = e.target;
+  if (t.type === 'radio' && UNIT.RADIO_FIELDS.indexOf(t.name) >= 0) { if (UNIT.onRadio) UNIT.onRadio(t.name); scheduleAutosave(); return; }
+  if (UNIT.CHECK_FIELDS.indexOf(t.id) >= 0 || UNIT.SELECT_FIELDS.indexOf(t.id) >= 0 || (t.dataset && t.dataset.autosave)) scheduleAutosave();
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && currentStudent) { clearTimeout(autosaveTimer); saveDraft(true); } });
+window.addEventListener('pagehide', () => {
+  if (!currentStudent || !gasReady() || DEMO) return;
+  backupLocal();
+  try {
+    const body = JSON.stringify({ action: 'saveProgress', account: currentStudent.account, step: currentStudent.step, xp: currentStudent.xp, fields: collectCurrentFields() });
+    navigator.sendBeacon(DEFAULT_GAS_URL, new Blob([body], { type: 'text/plain' }));
+  } catch (e) {}
+});
+
+/* ===================== 語音輸入（Web Speech API） ===================== */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recTarget = null, recBtn = null, recBase = '';
+function attachVoiceAll() {
+  document.querySelectorAll('[data-voice]').forEach(el => {
+    if (el.dataset.voiceOn) return;
+    el.dataset.voiceOn = '1';
+    const wrap = document.createElement('div');
+    wrap.className = 'voice-wrap';
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(el);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mic-btn'; b.title = '按一下用說的輸入，再按一下停止';
+    b.setAttribute('aria-label', '語音輸入'); b.textContent = '🎤';
+    b.onclick = () => toggleVoice(el, b);
+    wrap.appendChild(b);
+  });
+}
+function toggleVoice(el, btn) {
+  if (!SpeechRec) { showToast('這個瀏覽器不支援語音輸入，請改用 Chrome', 'error'); return; }
+  if (rec && recTarget === el) { stopVoice(); return; }
+  stopVoice();
+  rec = new SpeechRec();
+  rec.lang = 'zh-TW'; rec.interimResults = true; rec.continuous = true;
+  recTarget = el; recBtn = btn; recBase = el.value;
+  btn.classList.add('on'); btn.textContent = '⏹️';
+  rec.onresult = ev => {
+    let fin = '', tmp = '';
+    for (let i = 0; i < ev.results.length; i++) { const t = ev.results[i][0].transcript; if (ev.results[i].isFinal) fin += t; else tmp += t; }
+    el.value = recBase + fin + tmp;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  rec.onerror = ev => {
+    if (ev.error === 'not-allowed') showToast('請允許瀏覽器使用麥克風', 'error');
+    else if (ev.error !== 'no-speech' && ev.error !== 'aborted') showToast('語音辨識出錯：' + ev.error, 'error');
+  };
+  rec.onend = () => { if (recBtn) { recBtn.classList.remove('on'); recBtn.textContent = '🎤'; } rec = null; recTarget = null; recBtn = null; };
+  try { rec.start(); showToast('🎤 請開始說話，說完再按 ⏹️', ''); } catch (e) { stopVoice(); }
+}
+function stopVoice() {
+  if (rec) { try { rec.stop(); } catch (e) {} }
+  if (recBtn) { recBtn.classList.remove('on'); recBtn.textContent = '🎤'; }
+}
+
+/* ===================== 教師主控台 ===================== */
+function openTeacherLogin() {
+  openModal({
+    title: '👩‍🏫 教師登入',
+    html: '<label class="label" for="tPwd">教師密碼</label><input class="input" id="tPwd" type="password" autocomplete="current-password"><div class="field-err hidden" id="tErr"></div>',
+    actions: [
+      { label: '取消', cls: 'btn-ghost' },
+      { label: '登入', cls: 'btn-dark', keepOpen: true, onClick: () => {
+        const pwd = $('tPwd').value;
+        if (!pwd) { $('tErr').textContent = '請輸入密碼'; $('tErr').classList.remove('hidden'); return; }
+        teacherPwd = pwd;
+        loadStudents(true);
+      } }
+    ]
+  });
+  setTimeout(() => { const p = $('tPwd'); if (p) { p.focus(); p.onkeydown = e => { if (e.key === 'Enter') $('modalActions').lastChild.click(); }; } }, 50);
+}
+function loadStudents(fromLogin) {
+  if (!fromLogin) $('teacherBox').innerHTML = '<div class="card"><div class="skel skel-lg"></div><div class="skel"></div><div class="skel"></div><div class="skel" style="width:70%"></div></div>';
+  callGAS_JSONP({ action: 'getStudents', pwd: teacherPwd }, (err, res) => {
+    if (err) { showConnectionError(); if (fromLogin && $('tErr')) { $('tErr').textContent = '⚠️ 無法連線'; $('tErr').classList.remove('hidden'); } return; }
+    if (!res.ok) {
+      if (fromLogin && $('tErr')) { $('tErr').textContent = res.error || '密碼錯誤'; $('tErr').classList.remove('hidden'); }
+      else showToast(res.error || '讀取失敗', 'error');
+      return;
+    }
+    if (fromLogin) closeModal();
+    allStudents = (res.data || []).sort((a, b) => (b.xp - a.xp) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
+    $('viewLogin').classList.add('hidden');
+    $('viewQuest').classList.add('hidden');
+    $('viewTeacher').classList.remove('hidden');
+    $('hamburgerBtn').classList.add('hidden');
+    buildDateFilter();
+    buildFocusField();
+    renderStudents();
+  });
+}
+function exitTeacher() {
+  teacherPwd = ''; allStudents = [];
+  $('viewTeacher').classList.add('hidden');
+  if (currentStudent) enterQuest(currentStudent); else $('viewLogin').classList.remove('hidden');
+}
+function buildDateFilter() {
+  const sel = $('dateFilter'), keep = sel.value;
+  const dates = [...new Set(allStudents.map(s => String(s.updatedAt).slice(0, 10)).filter(Boolean))].sort().reverse();
+  sel.innerHTML = '<option value="">📅 全部日期</option>' + dates.map(d => '<option value="' + escapeHtml(d) + '">' + escapeHtml(d) + '</option>').join('');
+  if (dates.indexOf(keep) >= 0) sel.value = keep;
+}
+function buildFocusField() {
+  const sel = $('focusField');
+  if (sel.options.length) return;
+  sel.innerHTML = '<option value="">🔍 聚焦：全部欄位</option>' + UNIT.ANSWER_FIELDS.map(f => '<option value="' + f.key + '">' + f.icon + ' ' + escapeHtml(f.label) + '</option>').join('');
+}
+function setTeacherView(mode) {
+  teacherViewMode = mode;
+  document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  $('focusField').classList.toggle('hidden', mode !== 'card');
+  renderStudents();
+}
+function filteredStudents() { const d = $('dateFilter').value; return allStudents.filter(s => !d || String(s.updatedAt).slice(0, 10) === d); }
+function stepDone(s) { return Math.min(s.step - 1, TOTAL_STEPS); }
+function fieldHtml(f, s, clamp) {
+  if (f.render) return f.render(s);
+  const v = s[f.key];
+  if (!v) return '<span class="muted">—</span>';
+  return '<div class="pre ' + (clamp || '') + '">' + escapeHtml(v) + '</div>';
+}
+function renderStats(list) {
+  const done = list.filter(s => s.completed).length;
+  const avg = list.length ? Math.round(list.reduce((a, s) => a + (s.xp || 0), 0) / list.length) : 0;
+  const stats = [
+    { label: '👥 學員人數', n: list.length, box: 'stat stat-blue' },
+    { label: '🏆 已完賽', n: done, box: 'stat stat-green' },
+    { label: '🚧 進行中', n: list.length - done, box: 'stat stat-red' },
+    { label: '⭐ 平均 XP', n: avg, box: 'stat stat-gold' }
+  ];
+  $('statsBox').innerHTML = stats.map(s => '<div class="' + s.box + '"><div class="small">' + s.label + '</div><div class="stat-n">' + s.n + '</div></div>').join('');
+}
+function renderStudents() {
+  const list = filteredStudents();
+  renderStats(list);
+  if (!list.length) { $('teacherBox').innerHTML = '<div class="card muted center">目前沒有學員資料</div>'; return; }
+  if (teacherViewMode === 'table') renderTable(list); else if (teacherViewMode === 'list') renderList(list); else renderCards(list);
+}
+function progressHtml(s) {
+  const d = stepDone(s);
+  return '<div class="row"><div class="mini-bar" style="flex:1"><div class="mini-fill ' + (s.completed ? 'full' : '') + '" style="width:' + (d / TOTAL_STEPS * 100) + '%"></div></div><span class="small">' + d + '/' + TOTAL_STEPS + '</span></div>';
+}
+function kebabHtml(s) { return '<button class="kebab-btn" aria-label="更多動作" onclick="openKebab(event,\'' + escapeHtml(s.account) + '\')">⋮</button>'; }
+function renderTable(list) {
+  $('teacherBox').innerHTML = '<div class="table-wrap"><table class="table"><thead><tr>' +
+    '<th>學員</th><th>進度</th><th>XP</th>' + UNIT.TABLE_COLS.map(c => '<th>' + escapeHtml(c.label) + '</th>').join('') + '<th>更新時間</th><th></th></tr></thead><tbody>' +
+    list.map(s => '<tr><td><b>' + escapeHtml(s.name) + '</b><div class="small muted">' + escapeHtml(s.account) + '</div></td>' +
+      '<td style="min-width:120px">' + progressHtml(s) + '</td><td>' + (s.xp || 0) + '</td>' +
+      UNIT.TABLE_COLS.map(c => '<td class="small" style="max-width:220px">' + c.html(s) + '</td>').join('') +
+      '<td class="small">' + escapeHtml(s.updatedAt) + '</td><td>' + kebabHtml(s) + '</td></tr>').join('') + '</tbody></table></div>';
+}
+function renderList(list) {
+  $('teacherBox').innerHTML = '<div class="stack">' + list.map(s =>
+    '<div class="card"><div class="row between"><div><b style="font-size:17px">' + escapeHtml(s.name) + '</b> <span class="small muted">' + escapeHtml(s.account) + '</span> ' +
+    (s.completed ? '<span class="tag tag-green">🏆 完賽</span>' : '<span class="tag">第 ' + Math.min(s.step, TOTAL_STEPS) + ' 關</span>') + ' <span class="tag tag-gold">' + (s.xp || 0) + ' XP</span></div>' + kebabHtml(s) + '</div>' +
+    '<div class="mt-1">' + progressHtml(s) + '</div>' +
+    UNIT.ANSWER_FIELDS.map(f => '<div class="field-block"><div class="field-label">' + f.icon + ' ' + escapeHtml(f.label) + '</div>' + fieldHtml(f, s, 'clamp-4') + '</div>').join('') + '</div>').join('') + '</div>';
+}
+function renderCards(list) {
+  const focus = $('focusField').value;
+  const fields = focus ? UNIT.ANSWER_FIELDS.filter(f => f.key === focus) : UNIT.ANSWER_FIELDS;
+  $('teacherBox').innerHTML = '<div class="grid-3">' + list.map(s =>
+    '<div class="card card-tight"><div class="row between"><div><b>' + escapeHtml(s.name) + '</b> ' + (s.completed ? '<span class="tag tag-green">🏆</span>' : '<span class="tag">' + stepDone(s) + '/' + TOTAL_STEPS + '</span>') + '</div>' +
+    '<div class="row"><button class="btn btn-ghost btn-sm" onclick="openStudentDetail(\'' + escapeHtml(s.account) + '\')">全文</button>' + kebabHtml(s) + '</div></div>' +
+    fields.map(f => '<div class="field-block"><div class="field-label">' + f.icon + ' ' + escapeHtml(f.label) + '</div>' + fieldHtml(f, s, focus ? '' : 'clamp-4') + '</div>').join('') + '</div>').join('') + '</div>';
+}
+function findStudent(account) { return allStudents.find(s => s.account === account); }
+function openStudentDetail(account) {
+  const s = findStudent(account);
+  if (!s) return;
+  openModal({
+    title: '📜 ' + s.name + ' 的闖關成果', wide: true,
+    html: '<div class="row-wrap"><span class="tag">' + escapeHtml(s.account) + '</span><span class="tag tag-gold">' + s.xp + ' XP</span>' +
+      (s.completed ? '<span class="tag tag-green">🏆 完賽</span>' : '<span class="tag">第 ' + Math.min(s.step, TOTAL_STEPS) + ' 關</span>') + '</div>' +
+      UNIT.ANSWER_FIELDS.map(f => '<div class="field-block"><div class="field-label">' + f.icon + ' ' + escapeHtml(f.label) + '</div>' + fieldHtml(f, s) + '</div>').join('') +
+      '<div class="small muted mt-2">建立：' + escapeHtml(s.createdAt) + '｜更新：' + escapeHtml(s.updatedAt) + '</div>'
+  });
+}
+function openKebab(ev, account) {
+  ev.stopPropagation();
+  const m = $('kebabMenu');
+  m.innerHTML = '<button class="kebab-item" onclick="closeKebab();openStudentDetail(\'' + escapeHtml(account) + '\')">📜 看全文</button>' +
+    '<button class="kebab-item danger" onclick="closeKebab();confirmReset(\'' + escapeHtml(account) + '\')">♻️ 重設進度</button>';
+  m.classList.remove('hidden');
+  const r = ev.currentTarget.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + 'px';
+  m.style.top = (r.bottom + h + 8 > window.innerHeight ? r.top - h - 4 : r.bottom + 4) + 'px';
+}
+function closeKebab() { $('kebabMenu').classList.add('hidden'); }
+document.addEventListener('click', e => { if (!e.target.closest('#kebabMenu')) closeKebab(); });
+window.addEventListener('scroll', closeKebab, true);
+function confirmReset(account) {
+  const s = findStudent(account);
+  if (!s) return;
+  openModal({
+    title: '♻️ 確定要重設進度？',
+    html: '<p>將清除 <b>' + escapeHtml(s.name) + '</b>（' + escapeHtml(s.account) + '）的所有闖關內容與經驗值，回到第一關。</p><p class="small muted mt-1">此動作無法復原。</p>',
+    actions: [{ label: '取消', cls: 'btn-ghost' }, { label: '確定重設', cls: 'btn-primary', onClick: () => doReset(account) }]
+  });
+}
+async function doReset(account) {
+  try {
+    const res = await callGAS_POST({ action: 'resetStudent', pwd: teacherPwd, account: account });
+    if (!res.ok) { showToast(res.error || '重設失敗', 'error'); return; }
+    showToast('已重設 ' + res.student.name + ' 的進度', 'success');
+    loadStudents();
+  } catch (e) { showToast('⚠️ 重設失敗', 'error'); }
+}
+
+/* ===================== 範例輪播 ===================== */
+let carIndex = 0, carCount = 0;
+function setupCarousel(slidesHtml) {
+  carCount = slidesHtml.length;
+  $('carTrack').innerHTML = slidesHtml.map(h => '<div class="car-slide">' + h + '</div>').join('');
+  $('carDots').innerHTML = slidesHtml.map((_, i) => '<span class="car-dot' + (i === 0 ? ' on' : '') + '"></span>').join('');
+  $('carTrack').addEventListener('scroll', () => {
+    const tr = $('carTrack');
+    const i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+    if (i !== carIndex) { carIndex = i; updateDots(); }
+  }, { passive: true });
+}
+function updateDots() { document.querySelectorAll('.car-dot').forEach((d, i) => d.classList.toggle('on', i === carIndex)); }
+function carGo(d) {
+  carIndex = (carIndex + d + carCount) % carCount;
+  const tr = $('carTrack');
+  tr.scrollTo({ left: carIndex * tr.clientWidth, behavior: 'smooth' });
+  updateDots();
+}
+
+/* ===================== 初始化 ===================== */
+(function init() {
+  renderVersion();
+  if (UNIT.init) UNIT.init();
+  attachVoiceAll();
+  applyConfig();
+  loadConfig();
+  const last = lsGet(UNIT.storagePrefix + 'last_class');
+  if (last) $('loginClass').value = last;
+  $('loginSeat').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  $('loginClass').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginSeat').focus(); });
+})();
+</script>
+</body>
+</html>
