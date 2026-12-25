@@ -382,6 +382,139 @@ img{max-width:100%}
 /* ⚠️ .hidden 必須放在所有 display 規則之後 */
 .hidden{display:none}
 </style>
+<style>
+/* ===== 統一版面 v1.0｜闖關站共用加強層（接在原本 CSS 後面） ===== */
+html{-webkit-text-size-adjust:100%}
+body{font-size:18px;line-height:1.75;overflow-wrap:anywhere}
+.wrap{max-width:1120px}
+.small,.mono,.card-sub,.user-chip,.env-banner,.footer,.link-btn,.feedback,.toast,.chip,.pick,.care-note,.comic-cell,.prompt-box,.err-banner,.thumb-ph,.label,.btn-sm,.btn,.seg button,.kebab-item{font-size:16px}
+.tag,.counter,.field-err,.tech-tag,.brand-sub,.version-badge,.step-pill,.field-label{font-size:15px}
+.tag{white-space:normal;line-height:1.6}
+.muted,.counter,.field-label{color:#5d6580}
+.card-title{font-size:24px}.section-title,.section-title[style]{font-size:19px!important}
+.label{font-size:18px}
+.tactic-line,.ws-sec-title{font-size:19px}
+/* 頁首：標題完整顯示，不截字、不被壓扁 */
+.header{flex-shrink:0}
+.textarea.cc-short{min-height:88px}
+.header-in{min-height:68px;padding-top:8px;padding-bottom:8px}
+.brand-sub{white-space:normal;overflow:visible;letter-spacing:0;opacity:.92;line-height:1.4}
+.brand-title{white-space:normal;overflow:visible;font-size:22px;line-height:1.35}
+.version-badge{min-height:44px;padding:4px 12px;border-radius:12px}
+.err-banner{position:static}
+/* 按鈕：手指好按 */
+.btn,.btn-sm,.select,.input,.chip,.pick,.kebab-item,.link-btn{min-height:48px}
+.btn{line-height:1.4;padding-top:8px;padding-bottom:8px}
+.select{min-height:48px!important}
+.icon-btn,.kebab-btn,.close-x,.mic-btn,.say-btn{width:48px;height:48px}
+.voice-wrap .input,.voice-wrap .textarea{padding-right:62px}
+.mic-btn{top:4px}.voice-wrap .input{min-height:56px}
+.opt,.check{padding:12px 14px;min-height:52px}
+.opt input,.check input{width:24px;height:24px}
+.acc>summary{min-height:52px}
+.step-pill .num{font-size:17px}
+.step-pill.locked{opacity:1;color:#6a7190;background:var(--fog)}
+.panel-no{width:40px;height:40px;font-size:17px}.spot{width:44px;height:44px;font-size:17px}
+.car-dot{width:14px;height:14px}
+.xp-bar{height:12px}
+@media (max-width:760px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .card{padding:16px 14px}
+  .card-title{font-size:22px}
+  .brand-title{font-size:18px}
+  .brand-sub{font-size:14px}
+  .boat{display:none}
+  .header-in>.bob,.header-in>.shake{display:none}
+  .env-banner{font-size:14px;padding:4px 10px}
+  /* 手機也看得到關卡進度，不用先打開選單 */
+  .stepper.only-desktop{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px}
+  .step-pill{font-size:0;padding:4px 2px;min-height:56px;display:flex;align-items:center;justify-content:center}
+  .step-pill .num{font-size:15px;line-height:1.3;display:block;word-break:keep-all;width:min-content;min-width:40px}
+  .header-in{gap:8px}
+  .icon-btn:not(.hidden)~.brand .brand-sub{display:none}
+  .version-badge{padding:4px 8px;font-size:14px}
+  #viewQuest>.card-tight>.row.between{flex-wrap:wrap}
+  #viewQuest>.card-tight>.row.between>.row{flex:1 1 100%}
+  #viewQuest>.card-tight>.row.between>.row-wrap{justify-content:flex-start!important}
+  .cc-compact .grid-4{display:none}
+  .fix-row{grid-template-columns:1fr}
+  .fix-row>span{display:none}
+  .stage .btn-primary,.stage .btn-dark{flex:1 1 100%}
+}
+/* 嵌在 Google 協作平台裡：視窗與面板改成頁面內展開 */
+.cc-embed .overlay,.cc-embed .sheet{position:static;max-height:none;transform:none;box-shadow:none}
+.cc-embed .overlay{background:none;padding:12px}
+.cc-embed .modal{max-height:none;border:2px solid var(--river)}
+.cc-embed .sheet:not(.open){display:none}.cc-embed .sheet-overlay{display:none!important}
+.cc-embed .header{position:relative}
+
+/* ===== 教師主控台：三個檢視 ===== */
+#viewTeacher .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#viewTeacher .stat .small{font-size:16px}
+.cc-on #viewSeg,.cc-on #focusField{display:none!important}
+.cc-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--fog-2);border-radius:14px;padding:4px;flex:1 1 340px;max-width:480px}
+.cc-seg button{min-height:48px;border-radius:11px;font-size:17px;font-weight:700;color:var(--ink-2)}
+.cc-seg button.on{background:var(--river);color:#fff}
+.cc-table-wrap{overflow:auto;max-height:78vh;border:1px solid var(--line);border-radius:14px;background:#fff}
+.cc-table{border-collapse:separate;border-spacing:0;width:100%;min-width:980px;font-size:16px}
+.cc-table th,.cc-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;background:#fff}
+.cc-table thead th{position:sticky;top:0;z-index:2;background:var(--fog);font-size:16px;line-height:1.4}
+.cc-table .who{position:sticky;left:0;z-index:1;min-width:150px;border-right:3px solid var(--river)}
+.cc-table thead .who{z-index:3}
+.cc-table tbody tr:nth-child(even) td{background:#fafbfd}
+.who-name{font-weight:900;font-size:18px;display:block}
+.env-banner:not(.dev){display:none}
+.cc-card .top>button:first-child{min-height:48px}
+.who button{font:inherit;text-align:left}
+.cell-btn{display:block;width:100%;min-height:48px;text-align:left;border-radius:10px;padding:6px 8px;background:var(--fog);line-height:1.5}
+.cell-btn b{font-size:17px}
+.cell-btn.full{background:var(--green-bg);color:#1f6a40}.cell-btn.part{background:var(--gold-bg);color:#6b4d0b}.cell-btn.zero{color:#5d6580}
+.cell-btn small{display:block;font-size:14px}
+.cc-pick{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center}
+.cc-pick .select{font-weight:700;width:100%;min-width:0;text-overflow:ellipsis}
+.cc-pick>button{min-height:52px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:20px}
+.cc-q{background:#fff;border:1px solid var(--line);border-left:6px solid var(--river);border-radius:12px;padding:14px 16px;margin-top:12px}
+.cc-q h3{font-size:20px;line-height:1.5}
+.dist{display:grid;gap:8px;margin-top:10px}
+.dist-row{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:16px;line-height:1.5}
+.dist-bar{height:10px;border-radius:9px;background:var(--fog-2);overflow:hidden;margin-top:3px}
+.dist-bar i{display:block;height:100%;background:#8b93ad}.dist-row.right .dist-bar i{background:var(--green)}
+.dist-row b{white-space:nowrap}
+.cc-answers{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-top:12px}
+.cc-ans{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cc-ans>.top{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--fog);padding:6px 6px 6px 14px;border-bottom:1px solid var(--line)}
+.cc-ans>.body{padding:12px 14px;font-size:18px;white-space:pre-wrap}
+.pickline{display:block;font-weight:700}
+.mark{display:inline-block;border-radius:999px;padding:1px 12px;font-size:15px;font-weight:700;margin-top:4px}
+.mark.ok{background:var(--green-bg);color:#1f6a40}.mark.ng{background:var(--red-bg);color:#a43208}.mark.no{background:var(--fog-2);color:#4c5473}
+.right-ans{display:block;font-size:16px;color:#4c5473}
+.none{color:#5d6580}
+.cc-one-bar{position:sticky;top:0;z-index:20;background:var(--river);color:#fff;border-radius:14px;padding:10px 14px;margin:12px 0;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.cc-one-bar .who-name{font-size:21px}
+.cc-one-bar .kebab-btn{color:#fff}
+.cc-item{padding:12px 0;border-top:1px dashed var(--line)}
+.cc-item:first-child{border-top:0}
+.cc-item .ql{font-weight:700;color:#3f4765;font-size:16px;line-height:1.5}
+.cc-item .al{font-size:18px;white-space:pre-wrap;margin-top:2px}
+.ph{display:inline-flex;width:150px;height:104px;border:1px solid var(--line);border-radius:10px;background:var(--fog);align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.5;color:#4c5473;margin:4px 6px 0 0;white-space:normal}
+.cc-cards{display:none}
+@media (max-width:1024px){.cc-table{min-width:860px}}
+@media (max-width:760px){
+  #viewTeacher .grid-4{gap:6px}
+  #viewTeacher .stat{padding:8px 6px;text-align:center}
+  #viewTeacher .stat .small{font-size:14px;line-height:1.35}
+  #viewTeacher .stat-n{font-size:22px}
+  .cc-seg button{font-size:16px;padding:0 2px}
+  .cc-table-wrap{display:none}
+  .cc-cards{display:grid;gap:12px}
+  .cc-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .cc-card .top{display:flex;justify-content:space-between;align-items:center;background:var(--river);color:#fff;padding:6px 6px 6px 14px}
+  .cc-card .top .kebab-btn{color:#fff}
+  .cc-card .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+  .cc-answers{grid-template-columns:1fr}
+  .cc-tools{width:100%}.cc-tools .select,.cc-tools .btn{flex:1 1 40%;width:auto!important;min-width:0}
+}
+</style>
 </head>
 <body>
 
@@ -396,7 +529,7 @@ img{max-width:100%}
       <div class="brand-title">洋蔥寶寶打字王</div>
     </div>
     <span class="user-chip only-desktop hidden" id="userChip"></span>
-    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.0</button>
+    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.1</button>
   </div>
 </header>
 <div class="env-banner" id="envBanner"></div>
@@ -742,8 +875,9 @@ img{max-width:100%}
 /* ===================== 單元設定：洋蔥寶寶打字王（三年級） ===================== */
 // ⚠️ 部署 GAS 後，把 Web App 網址貼在這裡
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxf1Su2yJxQ3ykX08yI31yLpVf4wl7M92xnQYN0Yw0KOWM9s6pGtsmSwBCAnfLESb5a/exec';
-const APP_VERSION = 'v1.0';
+const APP_VERSION = 'v1.1';
 const CHANGELOG = [
+  { version: 'v1.1', date: '2026-12-25', desc: '套用統一版面 v1.0：內文字放大、最小 14px，手機版面不超出；教師主控台改成全班總表／看一關／看一位學生，往右捲時班級座號固定，各關成績、畫廊、心得都看得到。' },
   { version: 'v1.0', date: '2026-12-22', desc: '初版：三階 11 個打字關＋領獎狀交作品（基礎・洋蔥發芽：基準鍵、上排、下排、60 秒字母大亂鬥；進階・洋蔥長大：注音鍵位、注音拼音、Shift 大寫、注音輸入法打車城地名；挑戰・洋蔥收成：3 分鐘語詞、落山風短句、車城打字王大賽），班級＋座號登入、不存姓名，成績存到試算表，教師主控台表格／清單／圖卡三檢視。各關過關門檻、畫廊網址都在試算表 Config 修改。' }
 ];
 
@@ -2004,6 +2138,151 @@ function carGo(d) {
   if (last) $('loginClass').value = last;
   $('loginSeat').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
   $('loginClass').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginSeat').focus(); });
+})();
+</script>
+<script>
+/* ===== 教師主控台欄位清單：學生多填一項，就在這裡多登記一行 ===== */
+const cc_lv=n=>({g:TIER_NAME[LEVELS[n].tier],label:'第'+n+'關｜'+LEVELS[n].name,covers:['typing'],get:(s,j)=>{const r=j(s.typing)['L'+n];return r?(r.passed?'✅ 已過關｜':'⏳ 還沒過關｜')+resultLine(LEVELS[n],r.best||r.last)+'（試 '+(r.tries||1)+' 次）':'';}});
+const CC_ITEMS=[...[1,2,3,4,5,6,7,8,9,10,11].map(cc_lv),
+ {g:'第十二關　領獎狀、交作品',key:'galleryDone',label:'獎狀已交到作品畫廊',type:'check'},
+ ...UNIT.REFLECT_QS.map((r,i)=>({g:'第十二關　領獎狀、交作品',key:r.key,label:'心得'+'一二'[i]+'｜'+r.q}))];
+</script>
+<script>
+/* ===== 統一版面 v1.0｜教師主控台：全班總表／看一題／看一位學生 =====
+   每站只要一份 CC_ITEMS：登記學生「所有」填寫的項目。
+   type: text 文字｜choice 選擇題（存選項號碼）｜check 打勾｜html 其他   */
+(function () {
+  const esc = escapeHtml, items = CC_ITEMS;
+  const stages = [...new Set(items.map(i => i.g))];
+  let mode = 'all', qi = 0, si = 0;
+  const jobj = v => { try { return (typeof v === 'string' ? JSON.parse(v || '{}') : v) || {}; } catch (e) { return {}; } };
+  const has = v => Array.isArray(v) ? v.some(x => String(x || '').trim()) : !(v === undefined || v === null || String(v).trim() === '');
+  function raw(it, s) {
+    if (it.get) return it.get(s, jobj);
+    if (it.src) return jobj(s[it.src])[it.k];
+    return s[it.key];
+  }
+  const NONE = '<span class="none">還沒寫</span>';
+  function ans(it, s) {
+    const v = raw(it, s);
+    if (it.type === 'check') return v === '1' || v === true ? '<span class="mark ok">✅ 已完成</span>' : '<span class="mark no">還沒打勾</span>';
+    if (!has(v)) return NONE;
+    if (it.type === 'choice' && typeof v !== 'string') {
+      const list = Array.isArray(v) ? v : [v], right = Array.isArray(it.ans) ? it.ans : [it.ans];
+      const ok = it.ans === undefined ? null : list.slice().sort().join() === right.slice().sort().join();
+      return '<span class="pickline">' + list.map(i => esc(it.opts[i])).join('、') + '</span>' +
+        (ok === null ? '' : ok ? '<span class="mark ok">答對</span>' : '<span class="mark ng">還沒答對</span><span class="right-ans">正確：' + right.map(i => esc(it.opts[i])).join('、') + '</span>');
+    }
+    if (it.type === 'photo') return (Array.isArray(v) ? v : [v]).map((p, i) => '<span class="ph">📷<br>' + esc(it.ph || '學生照片') + (Array.isArray(v) ? ' ' + (i + 1) : '') + '</span>').join('');
+    if (it.type === 'url') { const u = safeUrl(v); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">開啟作品 ↗</a>' : esc(v); }
+    if (Array.isArray(v)) return v.map((x, i) => (it.parts ? '<b>' + esc(it.parts[i]) + '</b> ' : (i + 1) + '. ') + esc(x || '（空白）')).join('\n');
+    return esc(v);
+  }
+  /* 試算表裡有內容、但沒登記在 CC_ITEMS 的欄位（多半是舊版作答），一樣列出來 */
+  const META = /^(account|name|step|xp|completed|createdAt|updatedAt|quizScore|quizAttempts|row|rowIndex|id)$/;
+  function extras(s) {
+    const known = new Set(items.flatMap(i => i.covers || [i.src || i.key])), out = [];
+    Object.keys(s).forEach(k => { if (!known.has(k) && !META.test(k) && has(s[k])) out.push([k, s[k]]); });
+    [...new Set(items.map(i => i.src).filter(Boolean))].forEach(src => {
+      const reg = new Set(items.filter(i => i.src === src).flatMap(i => i.subs || [i.k])), o = jobj(s[src]);
+      Object.keys(o).forEach(k => { if (k[0] !== '_' && !reg.has(k) && has(o[k])) out.push([src + '．' + k, o[k]]); });
+    });
+    return out;
+  }
+  const plain = v => esc(Array.isArray(v) ? v.join('／') : typeof v === 'object' ? JSON.stringify(v) : v);
+  function filled(it, s) {
+    const v = raw(it, s);
+    if (it.type === 'check') return v === '1' || v === true;
+    return has(v);
+  }
+  function cell(s, g) {
+    const its = items.filter(i => i.g === g), n = its.filter(i => filled(i, s)).length;
+    const ch = its.filter(i => i.type === 'choice' && i.ans !== undefined), wrong = ch.filter(i => { const v = raw(i, s); return has(v) && (Array.isArray(v) ? v.slice().sort().join() !== [].concat(i.ans).slice().sort().join() : v !== i.ans); }).length;
+    const c = !its.length ? 'zero' : n === its.length ? 'full' : n ? 'part' : 'zero';
+    return '<button class="cell-btn ' + c + '" onclick="CC.open(\'' + esc(s.account) + '\',\'' + esc(g) + '\')"><b>' + n + '／' + its.length + ' 項</b><small>' + (c === 'full' ? '全部寫完' : c === 'part' ? (wrong ? wrong + ' 題還沒答對' : '還有 ' + (its.length - n) + ' 項') : '還沒開始') + '</small></button>';
+  }
+  const stageShort = g => g.replace(/^第(.)關\s*/, '第$1關 ');
+  function viewAll(list) {
+    const head = '<tr><th class="who">學生</th>' + stages.map(g => '<th>' + esc(stageShort(g)) + '</th>').join('') + '<th>最後更新</th><th></th></tr>';
+    return '<p class="small" style="margin-bottom:8px">點學生姓名看全部內容，點格子直接跳到那一關。</p>' +
+      '<div class="cc-table-wrap"><table class="cc-table"><thead>' + head + '</thead><tbody>' + list.map(s =>
+        '<tr><td class="who"><button onclick="CC.open(\'' + esc(s.account) + '\')"><span class="who-name">' + esc(s.name) + '</span><span class="none">' + esc(s.account) + '</span></button></td>' +
+        stages.map(g => '<td>' + cell(s, g) + '</td>').join('') + '<td>' + esc(String(s.updatedAt).slice(5, 16)) + '</td><td>' + kebabHtml(s) + '</td></tr>').join('') + '</tbody></table></div>' +
+      '<div class="cc-cards">' + list.map(s => '<div class="cc-card"><div class="top"><button onclick="CC.open(\'' + esc(s.account) + '\')" style="text-align:left;flex:1"><span class="who-name">' + esc(s.name) + ' ›</span></button>' + kebabHtml(s) + '</div><div class="grid">' +
+        stages.map(g => '<div><div class="small" style="font-weight:700;line-height:1.4;margin-bottom:4px">' + esc(stageShort(g)) + '</div>' + cell(s, g) + '</div>').join('') + '</div></div>').join('') + '</div>';
+  }
+  function viewQ(list) {
+    const it = items[qi];
+    let dist = '';
+    if (it.type === 'choice') dist = '<div class="dist">' + it.opts.map((o, i) => {
+      const n = list.filter(s => [].concat(raw(it, s)).indexOf(i) >= 0).length, right = it.ans !== undefined && [].concat(it.ans).indexOf(i) >= 0;
+      return '<div class="dist-row ' + (right ? 'right' : '') + '"><div>' + (right ? '✅ ' : '') + esc(o) + '<div class="dist-bar"><i style="width:' + (list.length ? n / list.length * 100 : 0) + '%"></i></div></div><b>' + n + ' 人</b></div>';
+    }).join('') + '</div>';
+    return '<div class="cc-pick"><button aria-label="上一題" onclick="CC.q(-1)">‹</button><select class="select" aria-label="選題目" onchange="CC.setQ(this.value)">' +
+      stages.map(g => '<optgroup label="' + esc(g) + '">' + items.map((x, i) => x.g === g ? '<option value="' + i + '"' + (i === qi ? ' selected' : '') + '>' + esc(x.label) + '</option>' : '').join('') + '</optgroup>').join('') +
+      '</select><button aria-label="下一題" onclick="CC.q(1)">›</button></div>' +
+      '<div class="cc-q"><div class="none">' + esc(it.g) + '</div><h3 style="display:inline">' + esc(it.label) + '</h3>' + (it.note ? '<div class="right-ans">' + esc(it.note) + '</div>' : '') + dist + '</div>' +
+      '<div class="cc-answers">' + list.map(s => '<div class="cc-ans"><div class="top"><span class="who-name">' + esc(s.name) + '</span>' + kebabHtml(s) + '</div><div class="body">' + ans(it, s) + '</div></div>').join('') + '</div>';
+  }
+  function viewOne(list) {
+    if (si >= list.length) si = 0;
+    const s = list[si];
+    return '<div class="cc-pick"><button aria-label="上一位" onclick="CC.s(-1)">‹</button><select class="select" aria-label="選學生" onchange="CC.setS(this.value)">' + list.map((x, i) => '<option value="' + i + '"' + (i === si ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select><button aria-label="下一位" onclick="CC.s(1)">›</button></div>' +
+      '<div class="cc-one-bar"><div><span class="who-name">' + esc(s.name) + '</span><span style="font-size:16px">' + (s.completed ? '🏆 已完賽' : '目前第 ' + Math.min(s.step, TOTAL_STEPS) + ' 關') + '｜' + (s.xp || 0) + ' XP</span></div>' + kebabHtml(s) + '</div>' +
+      stages.map((g, gi) => { const its = items.filter(i => i.g === g); return '<details class="acc" id="ccg' + gi + '" open><summary>' + esc(g) + '</summary><div class="acc-body">' + its.map(it => '<div class="cc-item"><div class="ql">' + esc(it.label) + '</div><div class="al">' + ans(it, s) + '</div></div>').join('') + '</div></details>'; }).join('') +
+      (ex => ex.length ? '<details class="acc"><summary>其他欄位（舊版作答）</summary><div class="acc-body">' + ex.map(e => '<div class="cc-item"><div class="ql">' + esc(e[0]) + '</div><div class="al">' + plain(e[1]) + '</div></div>').join('') + '</div></details>' : '')(extras(s));
+  }
+  window.CC = {
+    set(m) { mode = m; renderStudents(); },
+    setQ(i) { qi = +i; renderStudents(); }, q(d) { qi = (qi + d + items.length) % items.length; renderStudents(); },
+    setS(i) { si = +i; renderStudents(); }, s(d) { const n = filteredStudents().length; si = (si + d + n) % n; renderStudents(); },
+    open(acc, g) {
+      si = Math.max(0, filteredStudents().findIndex(s => s.account === acc)); mode = 'one'; renderStudents();
+      const el = g ? $('ccg' + stages.indexOf(g)) : $('teacherBox');
+      if (el) el.scrollIntoView({ block: 'start' });
+    },
+    items
+  };
+  document.body.classList.add('cc-on');
+  const seg = document.createElement('div');
+  seg.className = 'cc-seg';
+  $('viewSeg').after(seg);
+  $('dateFilter').parentElement.classList.add('cc-tools');
+  renderStudents = function () {
+    const list = filteredStudents();
+    renderStats(list);
+    $('statsBox').querySelectorAll('.small').forEach(e => e.textContent = e.textContent.replace('學員人數', '人數'));
+    $('viewTeacher').classList.toggle('cc-compact', mode !== 'all');
+    seg.innerHTML = [['all', '全班總表'], ['q', '看一題'], ['one', '看一位學生']].map(a => '<button class="' + (a[0] === mode ? 'on' : '') + '" onclick="CC.set(\'' + a[0] + '\')">' + a[1] + '</button>').join('');
+    $('teacherBox').innerHTML = !list.length ? '<div class="card muted center">目前沒有學員資料</div>' : mode === 'all' ? viewAll(list) : mode === 'q' ? viewQ(list) : viewOne(list);
+  };
+  openStudentDetail = function (acc) { CC.open(acc); };
+  CC.extras = extras;
+
+  /* 頁尾標示環境：正式環境的綠色橫幅收起來，把位置留給內容 */
+  if (!$('envBanner').classList.contains('dev')) $('footerVersion').textContent = APP_VERSION + '｜正式環境';
+  /* 多行輸入框（原本是單行）：不讓換行混進答案，存到試算表的格式和以前一樣 */
+  document.querySelectorAll('.cc-short').forEach(t => {
+    t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) e.preventDefault(); });
+    t.addEventListener('input', () => { if (/\n/.test(t.value)) t.value = t.value.replace(/\s*\n\s*/g, ' '); });
+  });
+  /* 嵌在 Google 協作平台時：視窗與面板在頁面內展開，並捲到看得到的地方 */
+  if (window.self !== window.top) {
+    document.body.classList.add('cc-embed');
+    let back = null;
+    const show = el => { if (back === null) back = window.scrollY; requestAnimationFrame(() => requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }))); };
+    const hide = () => { if (back !== null) { window.scrollTo(0, back); back = null; } };
+    const om = openModal, cm = closeModal, os = openSheet, cs = closeSheet;
+    openModal = function (o) { om(o); show($('modal')); };
+    closeModal = function () { const open = !$('modal').classList.contains('hidden'); cm(); if (open) hide(); };
+    openSheet = function () { os(); show($('sheet')); };
+    closeSheet = function () { const open = $('sheet').classList.contains('open'); cs(); if (open) hide(); };
+    if (typeof openTips === 'function') {
+      const ot = openTips, ct = closeTips;
+      openTips = function () { ot(); if ($('tipsSheet')) show($('tipsSheet')); };
+      closeTips = function () { const t = $('tipsSheet'), open = t && t.classList.contains('open'); ct(); if (open) hide(); };
+    }
+  }
 })();
 </script>
 </body>
